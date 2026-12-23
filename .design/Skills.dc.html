@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#0e0d0c;--surface:#171513;--surface-raised:#221e19;--line:#332c24;--line-strong:#857156;--ink:#f7efe2;--ink-muted:#bcae98;--ink-subtle:#9c8f7b;--amber-100:#ffe6ae;--amber-300:#ffc247;--amber-500:#f59a0b;--amber-700:#c46709;--amber-900:#3a2108;--brass:#b59a66;--on-amber:#1c1000;--success:#86d39a;--danger:#ff7d6e;--info:#85c3e6;--warning:#eee267;--shadow-raised:0 12px 32px rgba(0,0,0,0.5);--glow-amber:0 0 24px rgba(245,154,11,0.35);--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;--space-96:96px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;--font-display:"Space Grotesk", system-ui, sans-serif;--font-sans:"Inter", system-ui, sans-serif;--font-mono:"JetBrains Mono", ui-monospace, monospace;--text-display:700 56px/60px var(--font-display);--text-h1:700 36px/42px var(--font-display);--text-h2:600 26px/32px var(--font-display);--text-h3:600 20px/28px var(--font-display);--text-body:400 16px/26px var(--font-sans);--text-small:400 14px/20px var(--font-sans);--text-code:400 14px/22px var(--font-mono);--text-label:500 12px/16px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sdd-amber: Skills</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.site{--bg:#1b1b1b;--surface:#221f1b;--raised:#2c2721;--line:#3a3228;--strong:#857156;--ink:#f7efe2;--muted:#bcae98;--subtle:#9c8f7b;--link:#ffab2e;--brass:#ffb43a;--tint:#3a2108;--grid:rgba(181,154,102,0.08);--draw:rgba(181,154,102,0.5);--glow:rgba(245,154,11,0.26);background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:26px;overflow:hidden}
+.site.t-light{--bg:#fbf7f0;--surface:#ffffff;--raised:#f3ebdc;--line:#e4d7bf;--strong:#8a7450;--ink:#1d1913;--muted:#524738;--subtle:#6c604d;--link:#874700;--brass:#73581f;--tint:#fbe9c3;--grid:rgba(115,88,31,0.09);--draw:rgba(115,88,31,0.55);--glow:rgba(245,154,11,0.34)}
+@media (prefers-color-scheme:light){.site.t-auto{--bg:#fbf7f0;--surface:#ffffff;--raised:#f3ebdc;--line:#e4d7bf;--strong:#8a7450;--ink:#1d1913;--muted:#524738;--subtle:#6c604d;--link:#874700;--brass:#73581f;--tint:#fbe9c3;--grid:rgba(115,88,31,0.09);--draw:rgba(115,88,31,0.55);--glow:rgba(245,154,11,0.34)}}
+.site *{box-sizing:border-box}
+a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:36px;line-height:42px;letter-spacing:-0.5px}h3{font-size:20px;line-height:28px}
+p{margin:0}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
+code{font-size:0.9em;background:var(--raised);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
+.sec{padding-top:96px}
+.eyebrow{font:500 12px/16px 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--strong);color:var(--ink)}
+.btn.pri{background:#f59a0b;border-color:#f59a0b;color:#1c1000}.btn.pri:hover{background:#ffc247;color:#1c1000;box-shadow:0 0 24px rgba(245,154,11,0.35)}
+.nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}.nav a:hover{color:var(--link)}.nav a[aria-current]{color:var(--link);box-shadow:inset 0 -2px 0 #f59a0b}
+.blueprint{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.code{background:#171513;border:1px solid #332c24;border-radius:14px;color:#f7efe2;overflow:hidden;min-width:0}
+.code .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 16px;border-bottom:1px solid #332c24;font:500 12px 'JetBrains Mono',monospace;color:#9c8f7b}
+.code pre{margin:0;padding:16px;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{min-height:36px;min-width:88px;border:1px solid #857156;background:transparent;color:#ffc247;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}
+.com{color:#9c8f7b}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g6>*{grid-column:span 6!important}.g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}h2{font-size:28px;line-height:34px}.sec{padding-top:64px}}
+
+.site{background:radial-gradient(90% 700px at 60% 900px,var(--floor),transparent 70%) var(--bg);--floor:#2b2620;--navbg:rgba(20,18,16,0.55);--navline:rgba(255,190,90,0.2)}
+.site.t-light{--floor:#f4e7cc;--navbg:rgba(255,255,255,0.7);--navline:rgba(138,116,80,0.3)}
+@media (prefers-color-scheme:light){.site.t-auto{--floor:#f4e7cc;--navbg:rgba(255,255,255,0.7);--navline:rgba(138,116,80,0.3)}}
+.pill{display:flex;flex-wrap:wrap;gap:0 28px;padding:0 22px;border-radius:24px;background:var(--navbg);border:1px solid var(--navline)}
+.btn{border-radius:999px;min-height:52px;padding:0 32px}.btn.pri{background:linear-gradient(135deg,#ffc558,#e8840c);border:0;box-shadow:0 8px 32px rgba(255,145,10,0.35)}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--link);font-size:14px;line-height:20px;letter-spacing:0.22em;text-transform:uppercase}.kicker::before{content:"";width:40px;height:1px;background:currentColor;flex:none}
+.hl{color:var(--link);text-shadow:0 0 40px rgba(255,150,20,0.35)}
+img.ondark{display:block}.onlight{display:none}.site.t-light .onlight{display:block}.site.t-light .ondark{display:none}
+@media (prefers-color-scheme:light){.site.t-auto .onlight{display:block}.site.t-auto .ondark{display:none}}
+.steps{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}.steps li{flex:1 1 160px;border-top:2px solid #f59a0b;background:var(--surface);border-radius:0 0 14px 14px;padding:14px}
+.flow{display:flex;align-items:stretch;gap:12px}.flow>.node{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 12px;border:1px solid var(--strong);border-radius:14px;background:var(--surface)}.arr{display:flex;align-items:center;justify-content:center;color:var(--brass)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (max-width:900px){.flow{flex-direction:column}.arr{transform:rotate(90deg);height:24px}.cols>.arr{transform:none;height:auto}.down{transform:rotate(90deg)}}
+@media (max-width:600px){th,td{display:block}thead{display:none}td:first-child{border-bottom:0;padding-bottom:0}.subart{width:40%!important}}
+</style>
+</helmet>
+<div class="site t-{{ theme }}">
+<header class="wrap nav" style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 8px">
+<a href="Main.dc.html" style="gap: 10px; font: 700 21px 'Space Grotesk', sans-serif"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1C15 1 2 16 2 23a13 12.5 0 0 0 26 0C28 16 15 1 15 1Z" fill="#f59a0b"></path><path d="M15 15l7 4v8l-7 4-7-4v-8zM8 19l7 4 7-4M15 23v8" fill="none" stroke="#1c1000" stroke-width="1.5" stroke-linejoin="round"></path></svg><span>sdd-amber</span></a>
+<nav aria-label="Main" class="pill"><a href="Main.dc.html">Home</a><a href="Skills.dc.html" aria-current="page">Skills</a><a href="New-project.dc.html">New project</a><a href="Rebuild.dc.html">Rebuild</a><a href="Existing-project.dc.html">Existing project</a><a href="Integrations.dc.html">Integrations</a><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<main>
+<section class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 24px">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0"><div class="kicker">How it fits together</div><h1 style="font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em">Skills at a glance</h1><p style="font-size: 19px; line-height: 31px; color: var(--muted); max-width: 560px">Your wishes become a spec. The spec becomes tested software.</p></div>
+<div class="subart" style="position: relative; flex: none; width: 34%; max-width: 380px"><div aria-hidden="true" style="position: absolute; inset: 2% -4% 4% -4%; background: radial-gradient(closest-side, var(--glow), transparent)"></div><img class="ondark" src="./assets/134c4a208117952ee0a705f1d86389b4.webp" alt="" style="position: relative; width: 100%; height: auto; aspect-ratio: 864 / 890"><img class="onlight" src="./assets/2505ea26add32d7772ee32dff843e21f.webp" alt="" style="position: relative; width: 100%; height: auto; aspect-ratio: 864 / 890; filter: drop-shadow(0 30px 40px rgba(120,60,0,0.3))"></div></section><section class="wrap" style="padding-top: 48px"><h2 style="margin-bottom: 24px">The idea</h2><div class="flow"><div class="node"><strong>Wishes and existing code</strong></div><div class="arr" aria-hidden="true">→</div><div class="node" style="border: 2px solid #f59a0b; background: var(--tint); flex-grow: 1.4"><strong>Spec <code>.amber/</code></strong><span style="font-size: 14px; line-height: 20px; color: var(--muted)">rules, reasons, decisions</span></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Tests</strong></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Software</strong></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Rebuild</strong><span style="font-size: 14px; line-height: 20px; color: var(--muted)">with a new model or stack</span></div></div></section><section class="wrap" style="padding-top: 48px"><h2 style="margin-bottom: 24px">The skills</h2><div class="card" style="padding: 8px"><table><thead><tr><th scope="col" class="eyebrow">Skill</th><th scope="col" class="eyebrow">What it does</th></tr></thead><tbody><tr><td><code>/sdd-amber:init</code></td><td style="color: var(--muted)">Creates the spec and proposes areas.</td></tr><tr><td><code>/sdd-amber:presets</code></td><td style="color: var(--muted)">Adds standard practices such as documentation and linting.</td></tr><tr><td><code>/sdd-amber:extract</code></td><td style="color: var(--muted)">Recovers candidate rules from an existing project.</td></tr><tr><td><code>/sdd-amber:resolve</code></td><td style="color: var(--muted)">Turns wishes, findings and answers into rules and decisions.</td></tr><tr><td><code>/sdd-amber:implement</code></td><td style="color: var(--muted)">Builds planned rules, tests first, without questions.</td></tr><tr><td><code>/sdd-amber:status</code></td><td style="color: var(--muted)">Shows where things stand.</td></tr><tr><td><code>/sdd-amber:rebuild-export</code></td><td style="color: var(--muted)">Collects everything a rebuild needs.</td></tr><tr><td><code>/sdd-amber:rebuild-import</code></td><td style="color: var(--muted)">Takes the export into the new project.</td></tr><tr><td><code>/sdd-amber:rebuild</code></td><td style="color: var(--muted)">Rebuilds the software from the spec.</td></tr></tbody></table></div><p style="margin-top: 16px; font-size: 14px; color: var(--muted)">Architecture comparison, review, versioning, changelog and format upgrades run by themselves where needed.</p></section><section class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 16px"><a class="btn" href="New-project.dc.html">New project →</a><a class="btn" href="Existing-project.dc.html">Existing project →</a><a class="btn" href="Rebuild.dc.html">Rebuild →</a><a class="btn pri" href="Main.dc.html">Back to Home</a></section>
+</main>
+<footer style="margin-top: 96px; border-top: 1px solid var(--line)"><div class="wrap nav" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 24px; padding-bottom: 24px; color: var(--muted)"><span>MIT License</span><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a><span>A plugin for Claude Code</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["auto", "light", "dark"], "default": "dark"}, "$preview": {"width": 1440, "height": 1780}}'>
+class Component extends DCLogic {
+state = { copied: '', failed: '', tab: 0 };
+
+renderVals() {
+const out = { theme: this.props.theme ?? 'dark' };
+const texts = {};
+Object.keys(texts).forEach((k) => {
+out['label_' + k] = this.state.copied === k ? 'Copied' : this.state.failed === k ? 'Select text' : 'Copy';
+out['copy_' + k] = () => {
+const fail = () => this.setState({ failed: k, copied: '' });
+try { navigator.clipboard.writeText(texts[k]).then(() => this.setState({ copied: k, failed: '' }), fail); } catch (e) { fail(); }
+};
+});
+
+return out;
+}
+}
+</script>
+</body>
+</html>

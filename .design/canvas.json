@@ -1,0 +1,68 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3340,
+      "title": "Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Skills.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1780,
+      "title": "Skills",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "New-project.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1630,
+      "title": "New project",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Rebuild.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1690,
+      "title": "Rebuild",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Existing-project.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1540,
+      "title": "Existing project",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Integrations.dc.html",
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 2000,
+      "title": "Integrations",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  }
+}

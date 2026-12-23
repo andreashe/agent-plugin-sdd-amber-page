@@ -1,0 +1,122 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#0e0d0c;--surface:#171513;--surface-raised:#221e19;--line:#332c24;--line-strong:#857156;--ink:#f7efe2;--ink-muted:#bcae98;--ink-subtle:#9c8f7b;--amber-100:#ffe6ae;--amber-300:#ffc247;--amber-500:#f59a0b;--amber-700:#c46709;--amber-900:#3a2108;--brass:#b59a66;--on-amber:#1c1000;--success:#86d39a;--danger:#ff7d6e;--info:#85c3e6;--warning:#eee267;--shadow-raised:0 12px 32px rgba(0,0,0,0.5);--glow-amber:0 0 24px rgba(245,154,11,0.35);--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;--space-96:96px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;--font-display:"Space Grotesk", system-ui, sans-serif;--font-sans:"Inter", system-ui, sans-serif;--font-mono:"JetBrains Mono", ui-monospace, monospace;--text-display:700 56px/60px var(--font-display);--text-h1:700 36px/42px var(--font-display);--text-h2:600 26px/32px var(--font-display);--text-h3:600 20px/28px var(--font-display);--text-body:400 16px/26px var(--font-sans);--text-small:400 14px/20px var(--font-sans);--text-code:400 14px/22px var(--font-mono);--text-label:500 12px/16px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sdd-amber: Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.site{--bg:#1b1b1b;--surface:#221f1b;--raised:#2c2721;--line:#3a3228;--strong:#857156;--ink:#f7efe2;--muted:#bcae98;--subtle:#9c8f7b;--link:#ffab2e;--brass:#ffb43a;--tint:#3a2108;--grid:rgba(181,154,102,0.08);--draw:rgba(181,154,102,0.5);--glow:rgba(245,154,11,0.26);background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:26px;overflow:hidden}
+.site.t-light{--bg:#fbf7f0;--surface:#ffffff;--raised:#f3ebdc;--line:#e4d7bf;--strong:#8a7450;--ink:#1d1913;--muted:#524738;--subtle:#6c604d;--link:#874700;--brass:#73581f;--tint:#fbe9c3;--grid:rgba(115,88,31,0.09);--draw:rgba(115,88,31,0.55);--glow:rgba(245,154,11,0.34)}
+@media (prefers-color-scheme:light){.site.t-auto{--bg:#fbf7f0;--surface:#ffffff;--raised:#f3ebdc;--line:#e4d7bf;--strong:#8a7450;--ink:#1d1913;--muted:#524738;--subtle:#6c604d;--link:#874700;--brass:#73581f;--tint:#fbe9c3;--grid:rgba(115,88,31,0.09);--draw:rgba(115,88,31,0.55);--glow:rgba(245,154,11,0.34)}}
+.site *{box-sizing:border-box}
+a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:36px;line-height:42px;letter-spacing:-0.5px}h3{font-size:20px;line-height:28px}
+p{margin:0}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
+code{font-size:0.9em;background:var(--raised);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
+.sec{padding-top:96px}
+.eyebrow{font:500 12px/16px 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--strong);color:var(--ink)}
+.btn.pri{background:#f59a0b;border-color:#f59a0b;color:#1c1000}.btn.pri:hover{background:#ffc247;color:#1c1000;box-shadow:0 0 24px rgba(245,154,11,0.35)}
+.nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}.nav a:hover{color:var(--link)}.nav a[aria-current]{color:var(--link);box-shadow:inset 0 -2px 0 #f59a0b}
+.blueprint{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.code{background:#171513;border:1px solid #332c24;border-radius:14px;color:#f7efe2;overflow:hidden;min-width:0}
+.code .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 16px;border-bottom:1px solid #332c24;font:500 12px 'JetBrains Mono',monospace;color:#9c8f7b}
+.code pre{margin:0;padding:16px;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{min-height:36px;min-width:88px;border:1px solid #857156;background:transparent;color:#ffc247;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}
+.com{color:#9c8f7b}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g6>*{grid-column:span 6!important}.g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}h2{font-size:28px;line-height:34px}.sec{padding-top:64px}}
+
+.site{background:radial-gradient(90% 700px at 60% 900px,var(--floor),transparent 70%) var(--bg);--floor:#2b2620;--navbg:rgba(20,18,16,0.55);--navline:rgba(255,190,90,0.2)}
+.site.t-light{--floor:#f4e7cc;--navbg:rgba(255,255,255,0.7);--navline:rgba(138,116,80,0.3)}
+@media (prefers-color-scheme:light){.site.t-auto{--floor:#f4e7cc;--navbg:rgba(255,255,255,0.7);--navline:rgba(138,116,80,0.3)}}
+.pill{display:flex;flex-wrap:wrap;gap:0 28px;padding:0 22px;border-radius:24px;background:var(--navbg);border:1px solid var(--navline)}
+.btn{border-radius:999px;min-height:52px;padding:0 32px}.btn.pri{background:linear-gradient(135deg,#ffc558,#e8840c);border:0;box-shadow:0 8px 32px rgba(255,145,10,0.35)}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--link);font-size:14px;line-height:20px;letter-spacing:0.22em;text-transform:uppercase}.kicker::before{content:"";width:40px;height:1px;background:currentColor;flex:none}
+.hl{color:var(--link);text-shadow:0 0 40px rgba(255,150,20,0.35)}
+img.ondark{display:block}.onlight{display:none}.site.t-light .onlight{display:block}.site.t-light .ondark{display:none}
+@media (prefers-color-scheme:light){.site.t-auto .onlight{display:block}.site.t-auto .ondark{display:none}}
+.big{font:700 clamp(28px,3.8vw,50px)/1.25 'Space Grotesk',sans-serif;letter-spacing:-0.02em}
+.tiles{display:flex;flex-wrap:wrap;gap:20px}.tile{flex:1 1 250px;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--navline);color:var(--ink);text-decoration:none}.tile:hover{border-color:#f59a0b;color:var(--ink)}
+@media (max-width:900px){.herosec{display:flex;flex-direction:column}.hero-art{position:relative!important;top:0!important;width:80%!important;align-self:flex-end}.herocopy{padding-top:8px!important}}
+</style>
+</helmet>
+<div class="site t-{{ theme }}">
+<header class="wrap nav" style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 8px">
+<a href="Main.dc.html" style="gap: 10px; font: 700 21px 'Space Grotesk', sans-serif"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1C15 1 2 16 2 23a13 12.5 0 0 0 26 0C28 16 15 1 15 1Z" fill="#f59a0b"></path><path d="M15 15l7 4v8l-7 4-7-4v-8zM8 19l7 4 7-4M15 23v8" fill="none" stroke="#1c1000" stroke-width="1.5" stroke-linejoin="round"></path></svg><span>sdd-amber</span></a>
+<nav aria-label="Main" class="pill"><a href="Main.dc.html" aria-current="page">Home</a><a href="Skills.dc.html">Skills</a><a href="New-project.dc.html">New project</a><a href="Rebuild.dc.html">Rebuild</a><a href="Existing-project.dc.html">Existing project</a><a href="Integrations.dc.html">Integrations</a><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<main>
+<section style="position: relative; min-height: 720px" class="herosec">
+<div class="hero-art" style="position: absolute; top: -70px; right: 0; width: 56%; max-width: 860px"><div aria-hidden="true" style="position: absolute; inset: 2% -4% 4% -4%; background: radial-gradient(closest-side, var(--glow), transparent)"></div><img class="ondark" src="./assets/134c4a208117952ee0a705f1d86389b4.webp" alt="A mechanical mosquito preserved in glowing amber" style="position: relative; width: 100%; height: auto; aspect-ratio: 864 / 890"><img class="onlight" src="./assets/2505ea26add32d7772ee32dff843e21f.webp" alt="A mechanical mosquito preserved in glowing amber" style="position: relative; width: 100%; height: auto; aspect-ratio: 864 / 890; filter: drop-shadow(0 30px 40px rgba(120,60,0,0.3))"></div>
+<div class="wrap" style="position: relative; z-index: 2">
+<div class="herocopy" style="display: flex; flex-direction: column; align-items: flex-start; gap: 28px; max-width: 580px; padding-top: 100px; padding-bottom: 72px">
+<div class="kicker">Spec-driven development</div>
+<h1 style="font-size: clamp(42px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.03em">Keep your intent <span class="hl">future-proof.</span></h1>
+<p style="font-size: 19px; line-height: 31px; color: var(--muted); max-width: 480px">Build with any AI model today. Rebuild with a better one tomorrow, on any tech stack, without losing a single business requirement.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><a class="btn pri" href="#install">Install in two commands</a><a class="btn" href="New-project.dc.html">See how it works</a></div>
+</div></div>
+</section>
+
+<section class="wrap sec" style="text-align: center">
+<p class="big">Keep the <em>what</em> and the <em>why</em>.<br>Let AI write the <em>how</em>.<br><span class="hl">Every new model knows what you meant.</span></p>
+<p style="font-size: 20px; line-height: 32px; color: var(--muted); max-width: 640px; margin: 32px auto 0"><strong style="color: var(--ink)">sdd-amber</strong> stores your intent in a plain-language spec, right next to your code. Like amber, it keeps what is inside intact.</p>
+</section>
+
+<section class="wrap sec"><h2 style="margin-bottom: 24px">Code changes. Intent stays.</h2><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); column-gap: 48px"><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">New model. New stack. Same business.</h3><p style="color: var(--muted); margin: 0">Switch models, languages or frameworks; your rules and their reasons carry over.</p></div></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">Your intent outlives your code</h3><p style="color: var(--muted); margin: 0">What you want, and why, stays in plain language.</p></div></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">Works on the project you already have</h3><p style="color: var(--muted); margin: 0">Recovers rules and their background from code, comments and history.</p></div></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">Proven by tests</h3><p style="color: var(--muted); margin: 0">Every rule has a behavior test. Done means the tests pass.</p></div></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">Hands-off building</h3><p style="color: var(--muted); margin: 0">Questions are settled up front. Then features build from start to finish.</p></div></li><li style="display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--navline)"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #ffc34d, #e8860c); box-shadow: 0 0 24px rgba(245, 154, 11, 0.35); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3 style="font-size: 22px; line-height: 28px; margin: 0 0 6px">No documentation chore</h3><p style="color: var(--muted); margin: 0">The spec stays current while you work.</p></div></li></ul></section>
+
+<section id="install" class="wrap sec"><div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 32px; border-color: #c46709; background: radial-gradient(120% 140% at 0% 0%, var(--tint), var(--surface) 65%)">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px"><div class="kicker">Get started</div><h2 style="font-size: 28px; line-height: 34px">Start preserving what matters.</h2><a class="btn" href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener" style="gap: 8px; min-height: 44px; padding: 0 18px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>Project on GitHub</a></div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px"><div class="code"><div class="head"><span>terminal</span><button type="button" class="copy" onClick="{{ copy_install }}" aria-live="polite">{{ label_install }}</button></div><pre>claude plugin marketplace add andreashe/agent-plugin-sdd-amber
+claude plugin install sdd-amber@sdd-amber-marketplace</pre></div>
+<p style="margin: 0">Then start with <code>/sdd-amber:init</code>.</p></div>
+<p style="flex: 1 1 100%; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 21px; color: var(--subtle)">Needs Claude Code 2.1.353 or newer (CLI, IDE extensions or Agent SDK; not claude.ai or Cowork) and Python 3.9 or newer, standard library only. On Windows: Git Bash. Git is only read; the plugin never commits, pushes or tags.</p>
+</div></section>
+
+<section class="wrap sec"><h2 style="margin-bottom: 32px">Sounds familiar?</h2><div class="tiles"><a href="Rebuild.dc.html" class="tile"><h3>“A much better model just came out.”</h3><span style="color: var(--muted); flex-grow: 1">Rebuild on it from your spec instead of inheriting old shortcuts.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="Rebuild.dc.html" class="tile"><h3>“We need to move to another stack.”</h3><span style="color: var(--muted); flex-grow: 1">Go to Node.js, or wherever you like, and take every documented rule with you.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="Existing-project.dc.html" class="tile"><h3>“Nobody knows why the code does that.”</h3><span style="color: var(--muted); flex-grow: 1">Extract the rules and their background from the existing project.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="Existing-project.dc.html" class="tile"><h3>“I vibe-coded a prototype and now it matters.”</h3><span style="color: var(--muted); flex-grow: 1">Turn it into written rules with tests behind them.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="New-project.dc.html" class="tile"><h3>“I want to write down wishes and come back to software.”</h3><span style="color: var(--muted); flex-grow: 1">Collect them, answer the open questions once, let it build.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="Skills.dc.html" class="tile"><h3>“What exactly was implemented?”</h3><span style="color: var(--muted); flex-grow: 1">An audit directory with audit files lets you trace exactly what was built.</span><span style="color: var(--link); font-weight: 600">See how →</span></a><a href="Existing-project.dc.html" class="tile"><h3>“The developer who knew it all has left.”</h3><span style="color: var(--muted); flex-grow: 1">The reasons stay in the repository.</span><span style="color: var(--link); font-weight: 600">See how →</span></a></div></section>
+
+<section class="wrap sec"><div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 40px; border-color: #c46709; background: radial-gradient(120% 140% at 100% 0%, var(--tint), var(--surface) 65%)">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><div class="kicker">Integrations</div><h2>Ready to run on its own.</h2><p style="color: var(--muted); font-size: 18px; line-height: 29px">Automate the skills, for example on Amazon Bedrock AgentCore, and follow the progress through JSON files.</p></div>
+<a class="btn" href="Integrations.dc.html">Explore integrations →</a></div></section>
+</main>
+<footer style="margin-top: 96px; border-top: 1px solid var(--line)"><div class="wrap nav" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 24px; padding-bottom: 24px; color: var(--muted)"><span>MIT License</span><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a><span>A plugin for Claude Code</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["auto", "light", "dark"], "default": "dark"}, "$preview": {"width": 1440, "height": 3250}}'>
+class Component extends DCLogic {
+state = { copied: '', failed: '', tab: 0 };
+
+renderVals() {
+const out = { theme: this.props.theme ?? 'dark' };
+const texts = {install:"claude plugin marketplace add andreashe/agent-plugin-sdd-amber\nclaude plugin install sdd-amber@sdd-amber-marketplace"};
+Object.keys(texts).forEach((k) => {
+out['label_' + k] = this.state.copied === k ? 'Copied' : this.state.failed === k ? 'Select text' : 'Copy';
+out['copy_' + k] = () => {
+const fail = () => this.setState({ failed: k, copied: '' });
+try { navigator.clipboard.writeText(texts[k]).then(() => this.setState({ copied: k, failed: '' }), fail); } catch (e) { fail(); }
+};
+});
+
+return out;
+}
+}
+</script>
+</body>
+</html>
