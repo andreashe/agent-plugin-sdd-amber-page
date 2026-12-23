@@ -2,16 +2,1052 @@
   "schema": "sdd-amber/audit-index",
   "schemaVersion": 1,
   "blueprintRoot": ".",
-  "features": [],
+  "features": [
+    {
+      "event": "E00001",
+      "title": "Project website as a static Eleventy site",
+      "date": "2026-12-23",
+      "source": "inbox:archive/2026-12-23/request-2026-12-23-1.md",
+      "path": ".amber/audit/E00001-feature-project-website-as-a-static-eleventy.md",
+      "summary": "Turn the finished design into a self-contained, maintainable static website with shared layout, search and social metadata, automated publishing and a beginner-friendly guide.",
+      "businessReason": {
+        "text": "Prospective users of the plugin need a public website that matches the design and is easy to maintain.",
+        "basis": "derived"
+      },
+      "sources": [
+        {
+          "path": ".amber/inbox/archive/2026-12-23/request-2026-12-23-1.md"
+        }
+      ],
+      "status": "planned",
+      "changes": [],
+      "requirements": [
+        {
+          "id": "E00001.R1",
+          "text": "An Eleventy generator running on Node.js produces the site; Ruby plays no part.",
+          "reason": "Chosen technology.",
+          "from": {
+            "source": 0,
+            "lines": [
+              8
+            ]
+          },
+          "rules": [
+            "tech-1",
+            "tech-F1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R1"
+        },
+        {
+          "id": "E00001.R2",
+          "text": "GitHub Pages hosts the result, published by an Actions workflow whenever the default branch receives a push.",
+          "reason": "Publishing without manual work.",
+          "from": {
+            "source": 0,
+            "lines": [
+              8,
+              29
+            ]
+          },
+          "rules": [
+            "operations-1",
+            "operations-2",
+            "operations-F1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R2"
+        },
+        {
+          "id": "E00001.R3",
+          "text": "The design export is a read-only reference; assets are copied out and the published output never depends on that folder.",
+          "reason": "Keep the original comparable.",
+          "from": {
+            "source": 0,
+            "lines": [
+              10,
+              15,
+              19
+            ]
+          },
+          "rules": [
+            "tech-2",
+            "tech-F3"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R3"
+        },
+        {
+          "id": "E00001.R4",
+          "text": "Locating the design folder needs no question because it exists.",
+          "reason": "Settled in this round.",
+          "from": {
+            "source": 0,
+            "lines": [
+              10
+            ]
+          },
+          "rules": [],
+          "status": "done",
+          "anchor": "E00001.R4"
+        },
+        {
+          "id": "E00001.R5",
+          "text": "All newly produced material is in English; existing page wording is not altered.",
+          "reason": "English-speaking audience.",
+          "from": {
+            "source": 0,
+            "lines": [
+              12
+            ]
+          },
+          "rules": [
+            "copy-1",
+            "copy-2",
+            "copy-F1",
+            "copy-F2"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R5"
+        },
+        {
+          "id": "E00001.R6",
+          "text": "Pages reproduce the appearance and reflow of the design, which decides in case of doubt.",
+          "reason": "The design is finished.",
+          "from": {
+            "source": 0,
+            "lines": [
+              16
+            ]
+          },
+          "rules": [
+            "design-1",
+            "design-2",
+            "design-F1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R6"
+        },
+        {
+          "id": "E00001.R7",
+          "text": "Six pages at fixed addresses present the design content.",
+          "reason": "Every design page must be reachable.",
+          "from": {
+            "source": 0,
+            "lines": [
+              16,
+              19
+            ]
+          },
+          "rules": [
+            "site-1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R7"
+        },
+        {
+          "id": "E00001.R8",
+          "text": "Header, menu and footer each have a single definition, included through one base layout.",
+          "reason": "Consistency during maintenance.",
+          "from": {
+            "source": 0,
+            "lines": [
+              17
+            ]
+          },
+          "rules": [
+            "tech-3",
+            "tech-F4"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R8"
+        },
+        {
+          "id": "E00001.R9",
+          "text": "Visitors find identical header and footer everywhere, and the menu shows which page is open.",
+          "reason": "Orientation.",
+          "from": {
+            "source": 0,
+            "lines": [
+              17,
+              18
+            ]
+          },
+          "rules": [
+            "site-2",
+            "site-3"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R9"
+        },
+        {
+          "id": "E00001.R10",
+          "text": "Reporting differences between the page headers or footers is a task for the final report; the design pages show none.",
+          "reason": "Not a property of the software.",
+          "from": {
+            "source": 0,
+            "lines": [
+              18
+            ]
+          },
+          "rules": [],
+          "status": "done",
+          "anchor": "E00001.R10"
+        },
+        {
+          "id": "E00001.R11",
+          "text": "Stylesheets and assets get an orderly place with shared styles written once and no visual change.",
+          "reason": "Maintainability.",
+          "from": {
+            "source": 0,
+            "lines": [
+              19
+            ]
+          },
+          "rules": [
+            "tech-4",
+            "tech-5"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R11"
+        },
+        {
+          "id": "E00001.R12",
+          "text": "Internal references work both on a local server and below the repository path, and all of them resolve.",
+          "reason": "Broken paths make the site unusable.",
+          "from": {
+            "source": 0,
+            "lines": [
+              20
+            ]
+          },
+          "rules": [
+            "site-4",
+            "site-5",
+            "site-F1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R12"
+        },
+        {
+          "id": "E00001.R13",
+          "text": "Viewing a page contacts only the site itself, while outbound hyperlinks remain.",
+          "reason": "No outside providers.",
+          "from": {
+            "source": 0,
+            "lines": [
+              21
+            ]
+          },
+          "rules": [
+            "site-6",
+            "site-F2"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R13"
+        },
+        {
+          "id": "E00001.R14",
+          "text": "The copy buttons of the design keep working without the design runtime.",
+          "reason": "Behaviour present in the design.",
+          "from": {
+            "source": 0,
+            "lines": [
+              16
+            ]
+          },
+          "rules": [
+            "site-7"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R14"
+        },
+        {
+          "id": "E00001.R15",
+          "text": "Fonts ship with the site as licensed WOFF2 files limited to what is used, including umlauts; anything that cannot be self-hosted is reported.",
+          "reason": "Typography without third parties.",
+          "from": {
+            "source": 0,
+            "lines": [
+              21
+            ]
+          },
+          "rules": [
+            "design-3",
+            "design-F2"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R15"
+        },
+        {
+          "id": "E00001.R16",
+          "text": "Meaningless asset names become descriptive ones after looking at each picture.",
+          "reason": "Readable code base.",
+          "from": {
+            "source": 0,
+            "lines": [
+              22
+            ]
+          },
+          "rules": [
+            "tech-6"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R16"
+        },
+        {
+          "id": "E00001.R17",
+          "text": "Each page offers its own search metadata, language, viewport, canonical address and favicon.",
+          "reason": "Accurate search results.",
+          "from": {
+            "source": 0,
+            "lines": [
+              23,
+              24,
+              28
+            ]
+          },
+          "rules": [
+            "site-8",
+            "site-F3",
+            "site-13",
+            "design-5"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R17"
+        },
+        {
+          "id": "E00001.R18",
+          "text": "Shared links show social cards with per-page texts and a preview picture built from the design.",
+          "reason": "Recognisable sharing.",
+          "from": {
+            "source": 0,
+            "lines": [
+              25,
+              28
+            ]
+          },
+          "rules": [
+            "site-9",
+            "design-4",
+            "design-F3"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R18"
+        },
+        {
+          "id": "E00001.R19",
+          "text": "Structured data, a sitemap and a robots file describe the site without invented facts.",
+          "reason": "Search engines find all pages.",
+          "from": {
+            "source": 0,
+            "lines": [
+              26,
+              28
+            ]
+          },
+          "rules": [
+            "site-10",
+            "site-11",
+            "docs-3"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R19"
+        },
+        {
+          "id": "E00001.R20",
+          "text": "Informative pictures are described in words for people who cannot see them.",
+          "reason": "Accessibility.",
+          "from": {
+            "source": 0,
+            "lines": [
+              27
+            ]
+          },
+          "rules": [
+            "site-12"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R20"
+        },
+        {
+          "id": "E00001.R21",
+          "text": "Page metadata lives in front matter and the site address is defined centrally for absolute links.",
+          "reason": "Change once.",
+          "from": {
+            "source": 0,
+            "lines": [
+              28
+            ]
+          },
+          "rules": [
+            "tech-9",
+            "tech-F4"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R21"
+        },
+        {
+          "id": "E00001.R22",
+          "text": "A README for newcomers explains installing, previewing, building, maintaining, publishing and fixing problems, and its steps are tried out.",
+          "reason": "Usable without prior knowledge.",
+          "from": {
+            "source": 0,
+            "lines": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              40
+            ]
+          },
+          "rules": [
+            "docs-1",
+            "docs-2",
+            "docs-F1"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R22"
+        },
+        {
+          "id": "E00001.R23",
+          "text": "Dependencies and the Node.js version are declared and locked, with standard start and build scripts.",
+          "reason": "Reproducible builds.",
+          "from": {
+            "source": 0,
+            "lines": [
+              38
+            ]
+          },
+          "rules": [
+            "tech-7",
+            "tech-8",
+            "tech-F2"
+          ],
+          "status": "planned",
+          "anchor": "E00001.R23"
+        },
+        {
+          "id": "E00001.R24",
+          "text": "Final comparison, checks and the closing report with titles, descriptions, unverified points and settings belong to the implementation run.",
+          "reason": "Process steps, not software behaviour.",
+          "from": {
+            "source": 0,
+            "lines": [
+              40
+            ]
+          },
+          "rules": [],
+          "status": "done",
+          "anchor": "E00001.R24"
+        }
+      ],
+      "rules": [
+        {
+          "id": "site-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-1",
+          "requirements": [
+            "E00001.R7"
+          ],
+          "rationale": "The finished design is authoritative, so the website must present exactly its content."
+        },
+        {
+          "id": "site-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-2",
+          "requirements": [
+            "E00001.R9"
+          ],
+          "rationale": "Visitors need the same orientation everywhere and must see where they are; one shared definition keeps pages from drifting apart."
+        },
+        {
+          "id": "site-3",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-3",
+          "requirements": [
+            "E00001.R9"
+          ],
+          "rationale": "Visitors need the same orientation everywhere and must see where they are; one shared definition keeps pages from drifting apart."
+        },
+        {
+          "id": "site-4",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-4",
+          "requirements": [
+            "E00001.R12"
+          ],
+          "rationale": "The site is published below a repository path but also previewed locally; a broken path in either place makes it unusable."
+        },
+        {
+          "id": "site-5",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-5",
+          "requirements": [
+            "E00001.R12"
+          ],
+          "rationale": "The site is published below a repository path but also previewed locally; a broken path in either place makes it unusable."
+        },
+        {
+          "id": "site-6",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-6",
+          "requirements": [
+            "E00001.R13"
+          ],
+          "rationale": "The website is to be self-contained, so no visitor data reaches outside providers by merely viewing it."
+        },
+        {
+          "id": "site-7",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-7",
+          "requirements": [
+            "E00001.R14"
+          ],
+          "rationale": "Visitors should be able to take over the commands without retyping them, as the design offers."
+        },
+        {
+          "id": "site-8",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-8",
+          "requirements": [
+            "E00001.R17"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "site-9",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-9",
+          "requirements": [
+            "E00001.R18"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "site-10",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-10",
+          "requirements": [
+            "E00001.R19"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "site-11",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-11",
+          "requirements": [
+            "E00001.R19"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "site-12",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-12",
+          "requirements": [
+            "E00001.R20"
+          ],
+          "rationale": "People who cannot see the pictures still need their information."
+        },
+        {
+          "id": "site-13",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-13",
+          "requirements": [
+            "E00001.R17"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "site-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F1",
+          "requirements": [
+            "E00001.R12"
+          ],
+          "rationale": "The site is published below a repository path but also previewed locally; a broken path in either place makes it unusable."
+        },
+        {
+          "id": "site-F2",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F2",
+          "requirements": [
+            "E00001.R13"
+          ],
+          "rationale": "The website is to be self-contained, so no visitor data reaches outside providers by merely viewing it."
+        },
+        {
+          "id": "site-F3",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F3",
+          "requirements": [
+            "E00001.R17"
+          ],
+          "rationale": "Search engines and social networks should show each page accurately and find all of them."
+        },
+        {
+          "id": "design-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-1",
+          "requirements": [
+            "E00001.R6"
+          ],
+          "rationale": "The design is finished and approved; the technical conversion must not change what visitors see."
+        },
+        {
+          "id": "design-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-2",
+          "requirements": [
+            "E00001.R6"
+          ],
+          "rationale": "The design uses dark by default; keeping the other variants loses nothing of it."
+        },
+        {
+          "id": "design-3",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-3",
+          "requirements": [
+            "E00001.R15"
+          ],
+          "rationale": "Own font files avoid outside requests while keeping the typography, and licenses must travel with the files."
+        },
+        {
+          "id": "design-4",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-4",
+          "requirements": [
+            "E00001.R18"
+          ],
+          "rationale": "Shared links and browser tabs should be recognisable as this project."
+        },
+        {
+          "id": "design-5",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-5",
+          "requirements": [
+            "E00001.R17"
+          ],
+          "rationale": "Shared links and browser tabs should be recognisable as this project."
+        },
+        {
+          "id": "design-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-F1",
+          "requirements": [
+            "E00001.R6"
+          ],
+          "rationale": "The design is finished and approved; the technical conversion must not change what visitors see."
+        },
+        {
+          "id": "design-F2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-F2",
+          "requirements": [
+            "E00001.R15"
+          ],
+          "rationale": "Own font files avoid outside requests while keeping the typography, and licenses must travel with the files."
+        },
+        {
+          "id": "design-F3",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-F3",
+          "requirements": [
+            "E00001.R18"
+          ],
+          "rationale": "Shared links and browser tabs should be recognisable as this project."
+        },
+        {
+          "id": "tech-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-1",
+          "requirements": [
+            "E00001.R1"
+          ],
+          "rationale": "The user chose this generator and excluded Ruby."
+        },
+        {
+          "id": "tech-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-2",
+          "requirements": [
+            "E00001.R3"
+          ],
+          "rationale": "The design export stays available for comparison and can never break the published site."
+        },
+        {
+          "id": "tech-3",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-3",
+          "requirements": [
+            "E00001.R8"
+          ],
+          "rationale": "Each thing is changed in one place, so pages stay consistent during maintenance."
+        },
+        {
+          "id": "tech-4",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-4",
+          "requirements": [
+            "E00001.R11"
+          ],
+          "rationale": "Each thing is changed in one place, so pages stay consistent during maintenance."
+        },
+        {
+          "id": "tech-5",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-5",
+          "requirements": [
+            "E00001.R11"
+          ],
+          "rationale": "A small, readable code base is easier to maintain than the design tool's runtime and generated file names."
+        },
+        {
+          "id": "tech-6",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-6",
+          "requirements": [
+            "E00001.R16"
+          ],
+          "rationale": "A small, readable code base is easier to maintain than the design tool's runtime and generated file names."
+        },
+        {
+          "id": "tech-7",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-7",
+          "requirements": [
+            "E00001.R23"
+          ],
+          "rationale": "Anyone, including a newcomer, gets the same reproducible build with a few commands."
+        },
+        {
+          "id": "tech-8",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-8",
+          "requirements": [
+            "E00001.R23"
+          ],
+          "rationale": "Anyone, including a newcomer, gets the same reproducible build with a few commands."
+        },
+        {
+          "id": "tech-9",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-9",
+          "requirements": [
+            "E00001.R21"
+          ],
+          "rationale": "Each thing is changed in one place, so pages stay consistent during maintenance."
+        },
+        {
+          "id": "tech-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-F1",
+          "requirements": [
+            "E00001.R1"
+          ],
+          "rationale": "The user chose this generator and excluded Ruby."
+        },
+        {
+          "id": "tech-F2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-F2",
+          "requirements": [
+            "E00001.R23"
+          ],
+          "rationale": "Anyone, including a newcomer, gets the same reproducible build with a few commands."
+        },
+        {
+          "id": "tech-F3",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-F3",
+          "requirements": [
+            "E00001.R3"
+          ],
+          "rationale": "The design export stays available for comparison and can never break the published site."
+        },
+        {
+          "id": "tech-F4",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-F4",
+          "requirements": [
+            "E00001.R8",
+            "E00001.R21"
+          ],
+          "rationale": "Each thing is changed in one place, so pages stay consistent during maintenance."
+        },
+        {
+          "id": "copy-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-1",
+          "requirements": [
+            "E00001.R5"
+          ],
+          "rationale": "The project addresses an English-speaking audience, its content is already settled, and no claim may be made up."
+        },
+        {
+          "id": "copy-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-2",
+          "requirements": [
+            "E00001.R5"
+          ],
+          "rationale": "The project addresses an English-speaking audience, its content is already settled, and no claim may be made up."
+        },
+        {
+          "id": "copy-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F1",
+          "requirements": [
+            "E00001.R5"
+          ],
+          "rationale": "The project addresses an English-speaking audience, its content is already settled, and no claim may be made up."
+        },
+        {
+          "id": "copy-F2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F2",
+          "requirements": [
+            "E00001.R5"
+          ],
+          "rationale": "The project addresses an English-speaking audience, its content is already settled, and no claim may be made up."
+        },
+        {
+          "id": "operations-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/operations/spec.md",
+          "anchor": "operations-1",
+          "requirements": [
+            "E00001.R2"
+          ],
+          "rationale": "Publishing happens without manual steps."
+        },
+        {
+          "id": "operations-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/operations/spec.md",
+          "anchor": "operations-2",
+          "requirements": [
+            "E00001.R2"
+          ],
+          "rationale": "A broken change must not replace a working website."
+        },
+        {
+          "id": "operations-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/operations/spec.md",
+          "anchor": "operations-F1",
+          "requirements": [
+            "E00001.R2"
+          ],
+          "rationale": "Publishing happens without manual steps."
+        },
+        {
+          "id": "docs-1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/docs/spec.md",
+          "anchor": "docs-1",
+          "requirements": [
+            "E00001.R22"
+          ],
+          "rationale": "A person who never used these tools must be able to run and maintain the site."
+        },
+        {
+          "id": "docs-2",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/docs/spec.md",
+          "anchor": "docs-2",
+          "requirements": [
+            "E00001.R22"
+          ],
+          "rationale": "A person who never used these tools must be able to run and maintain the site."
+        },
+        {
+          "id": "docs-3",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/docs/spec.md",
+          "anchor": "docs-3",
+          "requirements": [
+            "E00001.R19"
+          ],
+          "rationale": "The maintainer should not rely on a file that crawlers ignore at this address."
+        },
+        {
+          "id": "docs-F1",
+          "status": "planned",
+          "since": "—",
+          "verify": "review",
+          "spec": ".amber/layers/docs/spec.md",
+          "anchor": "docs-F1",
+          "requirements": [
+            "E00001.R22"
+          ],
+          "rationale": "A person who never used these tools must be able to run and maintain the site."
+        }
+      ],
+      "counts": {
+        "implemented": 0,
+        "shortcut": 0,
+        "planned": 48,
+        "removed": 0,
+        "reviewOnly": 32
+      },
+      "decisions": [
+        "D00001",
+        "D00002"
+      ],
+      "releasedIn": null
+    }
+  ],
   "architecture": [],
   "baselines": [],
   "rebuilds": [],
   "rulesWithoutOrigin": [],
   "summary": {
-    "features": 0,
+    "features": 1,
     "done": 0,
     "partial": 0,
-    "planned": 0,
+    "planned": 1,
     "dropped": 0,
     "architectureDecisions": 0
   }

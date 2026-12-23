@@ -63,6 +63,7 @@ Areas (`behavior/<area>/spec.md`):
 - `data` – The domain model and the data that must survive.
 - `api` – Interfaces the software offers.
 - `integrations` – External things the software uses.
+- `site` – Pages of the public project website: navigation, links, metadata and self-contained delivery.
 Layers (`layers/<layer>/spec.md`):
 - `design` – How the software looks: colors, fonts, spacing, components.
 - `tech` – Language, frameworks, database and architecture style, with the reasons for them (classic architecture decisions).

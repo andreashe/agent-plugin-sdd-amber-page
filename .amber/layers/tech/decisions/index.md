@@ -4,3 +4,4 @@
 
 | ID | Title | Status | Version |
 |---|---|---|---|
+| D00001 | Eleventy static site published to GitHub Pages | accepted | unreleased |
