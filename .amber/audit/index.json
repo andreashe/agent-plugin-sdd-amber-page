@@ -19,7 +19,7 @@
           "path": ".amber/inbox/archive/2026-12-23/request-2026-12-23-1.md"
         }
       ],
-      "status": "planned",
+      "status": "partial",
       "changes": [],
       "requirements": [
         {
@@ -36,7 +36,7 @@
             "tech-1",
             "tech-F1"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R1"
         },
         {
@@ -55,7 +55,7 @@
             "operations-2",
             "operations-F1"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R2"
         },
         {
@@ -74,7 +74,7 @@
             "tech-2",
             "tech-F3"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R3"
         },
         {
@@ -107,7 +107,7 @@
             "copy-F1",
             "copy-F2"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R5"
         },
         {
@@ -125,7 +125,7 @@
             "design-2",
             "design-F1"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R6"
         },
         {
@@ -142,7 +142,7 @@
           "rules": [
             "site-1"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R7"
         },
         {
@@ -159,7 +159,7 @@
             "tech-3",
             "tech-F4"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R8"
         },
         {
@@ -177,7 +177,7 @@
             "site-2",
             "site-3"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R9"
         },
         {
@@ -208,7 +208,7 @@
             "tech-4",
             "tech-5"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R11"
         },
         {
@@ -226,7 +226,7 @@
             "site-5",
             "site-F1"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R12"
         },
         {
@@ -243,7 +243,7 @@
             "site-6",
             "site-F2"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R13"
         },
         {
@@ -259,7 +259,7 @@
           "rules": [
             "site-7"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R14"
         },
         {
@@ -276,7 +276,7 @@
             "design-3",
             "design-F2"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R15"
         },
         {
@@ -292,7 +292,7 @@
           "rules": [
             "tech-6"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R16"
         },
         {
@@ -313,7 +313,7 @@
             "site-13",
             "design-5"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R17"
         },
         {
@@ -332,7 +332,7 @@
             "design-4",
             "design-F3"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R18"
         },
         {
@@ -351,7 +351,7 @@
             "site-11",
             "docs-3"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R19"
         },
         {
@@ -367,7 +367,7 @@
           "rules": [
             "site-12"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R20"
         },
         {
@@ -384,7 +384,7 @@
             "tech-9",
             "tech-F4"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R21"
         },
         {
@@ -410,7 +410,7 @@
             "docs-2",
             "docs-F1"
           ],
-          "status": "planned",
+          "status": "partial",
           "anchor": "E00001.R22"
         },
         {
@@ -428,7 +428,7 @@
             "tech-8",
             "tech-F2"
           ],
-          "status": "planned",
+          "status": "done",
           "anchor": "E00001.R23"
         },
         {
@@ -449,8 +449,8 @@
       "rules": [
         {
           "id": "site-1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-1",
@@ -461,8 +461,8 @@
         },
         {
           "id": "site-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-2",
@@ -473,8 +473,8 @@
         },
         {
           "id": "site-3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-3",
@@ -485,8 +485,8 @@
         },
         {
           "id": "site-4",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-4",
@@ -497,8 +497,8 @@
         },
         {
           "id": "site-5",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-5",
@@ -509,8 +509,8 @@
         },
         {
           "id": "site-6",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-6",
@@ -521,8 +521,8 @@
         },
         {
           "id": "site-7",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-7",
@@ -533,8 +533,8 @@
         },
         {
           "id": "site-8",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-8",
@@ -545,8 +545,8 @@
         },
         {
           "id": "site-9",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-9",
@@ -557,8 +557,8 @@
         },
         {
           "id": "site-10",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-10",
@@ -569,8 +569,8 @@
         },
         {
           "id": "site-11",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-11",
@@ -581,8 +581,8 @@
         },
         {
           "id": "site-12",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-12",
@@ -593,8 +593,8 @@
         },
         {
           "id": "site-13",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-13",
@@ -605,8 +605,8 @@
         },
         {
           "id": "site-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-F1",
@@ -617,8 +617,8 @@
         },
         {
           "id": "site-F2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-F2",
@@ -629,8 +629,8 @@
         },
         {
           "id": "site-F3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-F3",
@@ -641,8 +641,8 @@
         },
         {
           "id": "design-1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-1",
@@ -653,8 +653,8 @@
         },
         {
           "id": "design-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-2",
@@ -665,8 +665,8 @@
         },
         {
           "id": "design-3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-3",
@@ -677,8 +677,8 @@
         },
         {
           "id": "design-4",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-4",
@@ -689,8 +689,8 @@
         },
         {
           "id": "design-5",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-5",
@@ -701,8 +701,8 @@
         },
         {
           "id": "design-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-F1",
@@ -713,8 +713,8 @@
         },
         {
           "id": "design-F2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-F2",
@@ -725,8 +725,8 @@
         },
         {
           "id": "design-F3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
           "anchor": "design-F3",
@@ -737,8 +737,8 @@
         },
         {
           "id": "tech-1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-1",
@@ -749,8 +749,8 @@
         },
         {
           "id": "tech-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-2",
@@ -761,8 +761,8 @@
         },
         {
           "id": "tech-3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-3",
@@ -773,8 +773,8 @@
         },
         {
           "id": "tech-4",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-4",
@@ -785,8 +785,8 @@
         },
         {
           "id": "tech-5",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-5",
@@ -797,8 +797,8 @@
         },
         {
           "id": "tech-6",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-6",
@@ -809,8 +809,8 @@
         },
         {
           "id": "tech-7",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-7",
@@ -821,8 +821,8 @@
         },
         {
           "id": "tech-8",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-8",
@@ -833,8 +833,8 @@
         },
         {
           "id": "tech-9",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-9",
@@ -845,8 +845,8 @@
         },
         {
           "id": "tech-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-F1",
@@ -857,8 +857,8 @@
         },
         {
           "id": "tech-F2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-F2",
@@ -869,8 +869,8 @@
         },
         {
           "id": "tech-F3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-F3",
@@ -881,8 +881,8 @@
         },
         {
           "id": "tech-F4",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
           "anchor": "tech-F4",
@@ -894,8 +894,8 @@
         },
         {
           "id": "copy-1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
           "anchor": "copy-1",
@@ -906,8 +906,8 @@
         },
         {
           "id": "copy-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
           "anchor": "copy-2",
@@ -918,8 +918,8 @@
         },
         {
           "id": "copy-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
           "anchor": "copy-F1",
@@ -930,8 +930,8 @@
         },
         {
           "id": "copy-F2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
           "anchor": "copy-F2",
@@ -942,8 +942,8 @@
         },
         {
           "id": "operations-1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/operations/spec.md",
           "anchor": "operations-1",
@@ -954,8 +954,8 @@
         },
         {
           "id": "operations-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/operations/spec.md",
           "anchor": "operations-2",
@@ -966,8 +966,8 @@
         },
         {
           "id": "operations-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/operations/spec.md",
           "anchor": "operations-F1",
@@ -1002,8 +1002,8 @@
         },
         {
           "id": "docs-3",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/docs/spec.md",
           "anchor": "docs-3",
@@ -1014,8 +1014,8 @@
         },
         {
           "id": "docs-F1",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/docs/spec.md",
           "anchor": "docs-F1",
@@ -1026,9 +1026,9 @@
         }
       ],
       "counts": {
-        "implemented": 0,
+        "implemented": 46,
         "shortcut": 0,
-        "planned": 48,
+        "planned": 2,
         "removed": 0,
         "reviewOnly": 32
       },
@@ -1046,8 +1046,8 @@
   "summary": {
     "features": 1,
     "done": 0,
-    "partial": 0,
-    "planned": 1,
+    "partial": 1,
+    "planned": 0,
     "dropped": 0,
     "architectureDecisions": 0
   }

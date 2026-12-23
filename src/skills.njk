@@ -1,0 +1,30 @@
+---
+layout: base.njk
+styles: [subpage]
+title: "sdd-amber: Skills at a glance"
+description: "The sdd-amber skills at a glance: how your wishes become a spec and the spec becomes tested software, and what each skill from init to rebuild does."
+keywords: "sdd-amber, skills, init, presets, extract, resolve, implement, status, rebuild"
+socialTitle: "The sdd-amber skills at a glance"
+socialDescription: "Your wishes become a spec. The spec becomes tested software. See what each sdd-amber skill does."
+---
+{% from "macros.njk" import hero, moreLinks %}
+{{ hero(page, "How it fits together", "Skills at a glance", "Your wishes become a spec. The spec becomes tested software.") }}<section class="wrap block"><h2>The idea</h2><div class="flow"><div class="node"><strong>Wishes and existing code</strong></div><div class="arr" aria-hidden="true">→</div><div class="node spec-node"><strong>Spec <code>.amber/</code></strong><span class="node-note">rules, reasons, decisions</span></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Tests</strong></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Software</strong></div><div class="arr" aria-hidden="true">→</div><div class="node"><strong>Rebuild</strong><span class="node-note">with a new model or stack</span></div></div></section><section class="wrap block"><h2>The skills</h2><div class="card" style="padding: 8px"><table><thead><tr><th scope="col" class="eyebrow">Skill</th><th scope="col" class="eyebrow">What it does</th></tr></thead><tbody>
+{%- for skill in [
+  { name: "init", text: "Creates the spec and proposes areas." },
+  { name: "presets", text: "Adds standard practices such as documentation and linting." },
+  { name: "extract", text: "Recovers candidate rules from an existing project." },
+  { name: "resolve", text: "Turns wishes, findings and answers into rules and decisions." },
+  { name: "implement", text: "Builds planned rules, tests first, without questions." },
+  { name: "status", text: "Shows where things stand." },
+  { name: "rebuild-export", text: "Collects everything a rebuild needs." },
+  { name: "rebuild-import", text: "Takes the export into the new project." },
+  { name: "rebuild", text: "Rebuilds the software from the spec." }
+] -%}
+<tr><td><code>/sdd-amber:{{ skill.name }}</code></td><td>{{ skill.text }}</td></tr>
+{%- endfor -%}
+</tbody></table></div><p class="footnote">Architecture comparison, review, versioning, changelog and format upgrades run by themselves where needed.</p></section>
+{{- moreLinks(page, [
+  { url: "/new-project/", label: "New project" },
+  { url: "/existing-project/", label: "Existing project" },
+  { url: "/rebuild/", label: "Rebuild" }
+]) }}

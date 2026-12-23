@@ -8,15 +8,15 @@ Language, frameworks, database and architecture style, with the reasons for them
 ## Rules
 | ID | Rule | Status | Since | Verify | Decision |
 |---|---|---|---|---|---|
-| tech-1 | The website is a static site generated with Eleventy on Node.js; no Ruby and no server-side code. | planned | — | review | D00001 |
-| tech-2 | Sources live in `src/`: pages, shared includes in `src/_includes`, shared data in `src/_data`, and `src/assets/` with `css`, `fonts`, `images` and `js`. The build writes to `_site/`, which is not committed. The build reads nothing from `.design`, and `.design` itself is never modified (assets are copied out of it). | planned | — | review | D00002 |
-| tech-3 | One base layout includes a head include (all metadata), a header include and a footer include; every page uses it and contains no copy of header, menu or footer. The current menu entry is derived from the page's address, not set by hand in the markup. | planned | — | review | D00002 |
-| tech-4 | Styles are plain CSS files. Declarations shared by pages exist once; page-specific ones stay limited to their page so that no other page changes. Removing duplication must not alter appearance. No CSS framework or preprocessor. | planned | — | review | D00002 |
-| tech-5 | The only script delivered to visitors is a small plain JavaScript file for the copy buttons. | planned | — | review | D00002 |
-| tech-6 | Asset file names describe content or use, in lowercase with hyphens; the two amber artworks are named for the mechanical mosquito in amber and the theme each is made for. Every reference uses the new name. | planned | — | review | D00002 |
-| tech-7 | Node.js 24 or newer: `engines` requires `>=24` and `.nvmrc` contains `24`. All dependencies are declared in `package.json` and locked in `package-lock.json`. Text files are UTF-8 with LF line endings; the npm scripts run unchanged on Windows, macOS and Linux. | planned | — | review | D00002 |
-| tech-8 | `npm start` serves the site at `http://localhost:8080/` with live reload until Ctrl+C; `npm run build` writes the production site to `_site/`; `npm test` builds and runs the tests in `test/` with Node's built-in test runner. A failed build or test ends with a non-zero status. | planned | — | review | D00002 |
-| tech-9 | The site URL is defined once, in the shared data folder, with the value `https://andreashe.github.io/agent-plugin-sdd-amber-page/`; all absolute URLs are built from it. Each page keeps its title, description, keywords and social media texts in its front matter. | planned | — | review | D00002 |
+| tech-1 | The website is a static site generated with Eleventy on Node.js; no Ruby and no server-side code. | implemented | 0.1.0 | review | D00001 |
+| tech-2 | Sources live in `src/`: pages, shared includes in `src/_includes`, shared data in `src/_data`, and `src/assets/` with `css`, `fonts`, `images` and `js`. The build writes to `_site/`, which is not committed. The build reads nothing from `.design`, and `.design` itself is never modified (assets are copied out of it). | implemented | 0.1.0 | review | D00002 |
+| tech-3 | One base layout includes a head include (all metadata), a header include and a footer include; every page uses it and contains no copy of header, menu or footer. The current menu entry is derived from the page's address, not set by hand in the markup. | implemented | 0.1.0 | review | D00002 |
+| tech-4 | Styles are plain CSS files. Declarations shared by pages exist once; page-specific ones stay limited to their page so that no other page changes. Removing duplication must not alter appearance. No CSS framework or preprocessor. | implemented | 0.1.0 | review | D00002 |
+| tech-5 | The only script delivered to visitors is a small plain JavaScript file for the copy buttons. | implemented | 0.1.0 | review | D00002 |
+| tech-6 | Asset file names describe content or use, in lowercase with hyphens; the two amber artworks are named for the mechanical mosquito in amber and the theme each is made for. Every reference uses the new name. | implemented | 0.1.0 | review | D00002 |
+| tech-7 | Node.js 24 or newer: `engines` requires `>=24` and `.nvmrc` contains `24`. All dependencies are declared in `package.json` and locked in `package-lock.json`. Text files are UTF-8 with LF line endings; the npm scripts run unchanged on Windows, macOS and Linux. | implemented | 0.1.0 | review | D00002 |
+| tech-8 | `npm start` serves the site at `http://localhost:8080/` with live reload until Ctrl+C; `npm run build` writes the production site to `_site/`; `npm test` builds and runs the tests in `test/` with Node's built-in test runner. A failed build or test ends with a non-zero status. | implemented | 0.1.0 | review | D00002 |
+| tech-9 | The site URL is defined once, in the shared data folder, with the value `https://andreashe.github.io/agent-plugin-sdd-amber-page/`; all absolute URLs are built from it. Each page keeps its title, description, keywords and social media texts in its front matter. | implemented | 0.1.0 | review | D00002 |
 
 ## Current tools (replaceable)
 Eleventy 3 (current stable), Node.js 24 LTS, npm, `node:test`.
@@ -26,10 +26,10 @@ Explicitly demanded by the user. A rebuild must keep these EXACTLY.
 
 | ID | Requirement | Status | Since | Verify | Source |
 |---|---|---|---|---|---|
-| tech-F1 | Eleventy on Node.js, without Ruby. | planned | — | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
-| tech-F2 | `package.json` with all dependencies, a committed `package-lock.json`, the Node.js version in `engines` and `.nvmrc`, and the scripts `npm start` and `npm run build`; installation with `npm ci`. | planned | — | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
-| tech-F3 | `.design` stays unchanged as a reference; the built site depends on no file inside it. | planned | — | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
-| tech-F4 | Header with menu and footer are reusable includes used by a shared base layout; metadata comes from a shared head include with per-page values in front matter and one central site URL. | planned | — | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
+| tech-F1 | Eleventy on Node.js, without Ruby. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
+| tech-F2 | `package.json` with all dependencies, a committed `package-lock.json`, the Node.js version in `engines` and `.nvmrc`, and the scripts `npm start` and `npm run build`; installation with `npm ci`. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
+| tech-F3 | `.design` stays unchanged as a reference; the built site depends on no file inside it. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
+| tech-F4 | Header with menu and footer are reusable includes used by a shared base layout; metadata comes from a shared head include with per-page values in front matter and one central site URL. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
 
 ## Rationale
 Why the rules exist: the business reason behind them. One entry per reason; an entry may cover several rules.

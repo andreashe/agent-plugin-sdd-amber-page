@@ -1,0 +1,27 @@
+---
+layout: base.njk
+styles: [subpage]
+title: "sdd-amber: Start a new project"
+description: "Start a new project with sdd-amber in six steps: collect what you want, answer the open questions once, and let it build tested software from your wishes."
+keywords: "sdd-amber, new project, write wishes, init, resolve, implement, tested software"
+socialTitle: "Write wishes. Get software."
+socialDescription: "Six steps and the commands to take a new project from written wishes to tested software with sdd-amber."
+---
+{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{{ hero(page, "New project", "Write wishes. Get software.", "Collect what you want, answer the open questions once, and let it build.") }}<section class="wrap block"><h2>Six steps</h2>{{ steps([
+  { name: "init", text: "Creates the spec and proposes areas." },
+  { name: "presets", text: "Adds standard practices such as documentation and linting." },
+  { name: "write wishes", text: "Ask Claude normally, or write bigger wishes into <code>.amber/inbox/requests.md</code>." },
+  { name: "resolve", text: "Turns your wishes into rules and decisions." },
+  { name: "answer questions", text: "Settle the open questions up front." },
+  { name: "implement", text: "Builds planned rules, tests first, without questions." }
+]) }}</section><section class="wrap block"><h2>The commands</h2><div class="code"><div class="head"><span>Claude Code</span>{{ copyButton() }}</div><pre>/sdd-amber:init a small tool that manages the members and fees of a sports club
+/sdd-amber:presets docs-split linting
+<span class="com"># build features by asking Claude normally; write bigger wishes into .amber/inbox/requests.md</span>
+/sdd-amber:resolve
+/sdd-amber:implement</pre></div><div class="result-wrap"><div class="card result"><div class="eyebrow">What you get</div><p>Tested software, a version, a changelog and a spec that explains it all.</p></div></div></section>
+{{- moreLinks(page, [
+  { url: "/skills/", label: "Skills" },
+  { url: "/existing-project/", label: "Existing project" },
+  { url: "/rebuild/", label: "Rebuild" }
+]) }}

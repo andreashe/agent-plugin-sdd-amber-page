@@ -10,7 +10,7 @@ Rules for how the documentation is structured. The documentation itself lives in
 |---|---|---|---|---|---|
 | docs-1 | The `README.md` in the repository root is written for someone new to Node.js and Eleventy and has these parts: Requirements (Git, Node.js with npm, minimum versions, installation on Windows, macOS and Linux, version check commands); Setup (cloning, `npm ci`); Local preview (`npm start`, local address, live reload, stopping); Production build (command, `_site/`); Maintenance (adding a page with its metadata, editing menu, header and footer, adding and updating packages); Deployment (how publishing works, required GitHub settings); Troubleshooting (at least wrong Node.js version, port already in use, broken paths). | planned | — | review | D00002 |
 | docs-2 | The documented steps are tried on a fresh copy of the project without installed packages or build output before the work counts as finished. | planned | — | review | D00002 |
-| docs-3 | The README says that crawlers read `robots.txt` only at the root of a host, so on a project site the file has no effect there and the sitemap has to be submitted to search engines directly. | planned | — | review | D00002 |
+| docs-3 | The README says that crawlers read `robots.txt` only at the root of a host, so on a project site the file has no effect there and the sitemap has to be submitted to search engines directly. | implemented | 0.1.0 | review | D00002 |
 
 ## Current tools (replaceable)
 None chosen yet.
@@ -20,7 +20,7 @@ Explicitly demanded by the user. A rebuild must keep these EXACTLY.
 
 | ID | Requirement | Status | Since | Verify | Source |
 |---|---|---|---|---|---|
-| docs-F1 | A thorough README for readers without Node.js or Eleventy experience covering requirements, setup, local preview, production build, maintenance, deployment and troubleshooting. | planned | — | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
+| docs-F1 | A thorough README for readers without Node.js or Eleventy experience covering requirements, setup, local preview, production build, maintenance, deployment and troubleshooting. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
 
 ## Rationale
 Why the rules exist: the business reason behind them. One entry per reason; an entry may cover several rules.

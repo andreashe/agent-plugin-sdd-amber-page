@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+{% include "head.njk" %}
+</head>
+<body>
+<div class="site t-{{ site.theme }}">
+{% include "header.njk" %}
+<main>
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+</div>
+</body>
+</html>

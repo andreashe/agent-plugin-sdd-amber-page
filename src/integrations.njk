@@ -1,0 +1,39 @@
+---
+layout: base.njk
+styles: [subpage, integrations]
+title: "sdd-amber: Integrations"
+description: "Let the sdd-amber skills work on their own, for example on Amazon Bedrock AgentCore, while your systems follow the progress through plain JSON files."
+keywords: "sdd-amber, integrations, Amazon Bedrock AgentCore, progress, JSON files, automation"
+socialTitle: "It runs inside. You watch from outside."
+socialDescription: "Let the sdd-amber skills work on their own. Your ticket system sends wishes, your chat bot brings back answers, your dashboard and CI pipeline check the progress."
+---
+{% from "macros.njk" import hero, artwork %}
+{%- macro icon(path, size=34) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="var(--link)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{ path }}"></path></svg>
+{%- endmacro -%}
+{%- macro external(path, name, text) -%}
+<div class="ext">{{ icon(path) }}<div><strong>{{ name }}</strong><span>{{ text }}</span></div></div>
+{%- endmacro -%}
+{%- macro wire(label, direction) -%}
+<div class="wire" aria-hidden="true"><span>{{ label }}</span><i class="{{ direction }}"></i></div>
+{%- endmacro -%}
+{{ hero(page, "Integrations", "It runs inside. You watch from outside.", "Let the skills work on their own, for example on Amazon Bedrock AgentCore. Your systems check the progress at any time.") }}<section class="wrap" style="padding-top: 24px"><div class="scene">
+<div class="side">{{ external("M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM14 6v12", "Ticket system", "sends a new wish") }}{{ wire("wish", "in") }}{{ external("M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Chat bot", "brings back answers") }}{{ wire("answer", "in") }}</div>
+<div class="core">
+<div class="corehead">{{ icon("M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z", 22) }}<span>Amazon Bedrock AgentCore · isolated runtime</span></div>
+<div class="inner">
+<div class="chips"><span class="chip">resolve</span><span aria-hidden="true">→</span><span class="chip">implement</span><span aria-hidden="true">→</span><span class="chip">release</span></div>
+<div class="working">
+{{ artwork(page, "sdd-amber working inside the runtime", "", "width: 200px; height: auto; aspect-ratio: 864 / 890") }}<div role="img" aria-label="Progress ring, partly filled" class="ring"><div class="ring-center"><strong>progress</strong></div></div></div>
+<div class="files">
+{%- for name in [".amber/status.json", ".amber/progress.json", ".amber/audit/index.json"] -%}
+<div class="file">{{ icon("M6 3h8l4 4v14H6zM14 3v4h4", 22) }}<code>{{ name }}</code></div>
+{%- endfor -%}
+</div>
+</div></div>
+<div class="side">{{ wire("status?", "out") }}{{ external("M3 4h18v13H3zM8 21h8M12 17v4M7 13v-3M12 13V8M17 13v-5", "Dashboard", "checks where things stand") }}{{ wire("done?", "out") }}{{ external("M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5", "CI pipeline", "checks if all is done") }}</div>
+</div><p class="scene-note">Schematic view. One example of where it can run.</p></section><section class="wrap block"><h2>What you see from outside</h2><div class="g3"><div class="card outside"><div aria-hidden="true" class="visual bars">
+{%- for share in ["100%", "55%", "15%"] -%}
+<div class="bar"><div style="width: {{ share }}"></div></div>
+{%- endfor -%}
+</div><h3>Live progress</h3><p>How far the run is and what is still missing.</p></div><div class="card outside"><div aria-hidden="true" class="visual talk"><span class="bubble">A question for you</span><span class="bubble me">Option b</span></div><h3>Open questions</h3><p>When a person has to decide, the run says so.</p></div><div class="card outside"><div aria-hidden="true" class="visual states"><span class="chip">planned</span>→<span class="chip">partial</span>→<span class="chip" style="background: #f59a0b; color: #1c1000">done</span></div><h3>Feature status</h3><p>Follow every wish until it is done.</p></div></div><p class="outside-note">Plain JSON files and commands with <code>--json</code>. Rules and decisions are never written from outside.</p></section><section class="wrap sec more" style="justify-content: center"><a class="btn pri" href="{{ '/#install' | relativeUrl(page.url) }}">Install in two commands</a><a class="btn" href="{{ '/skills/' | relativeUrl(page.url) }}">See the skills →</a></section>

@@ -1,0 +1,36 @@
+{# Parts that several pages share. #}
+
+{% macro artwork(page, alt="", cssClass="", style="position: relative; width: 100%; height: auto; aspect-ratio: 864 / 890") -%}
+<img class="ondark" src="{{ '/assets/images/mechanical-mosquito-in-amber-dark.webp' | relativeUrl(page.url) }}" alt="{{ alt }}" style="{{ style }}"><img class="onlight{{ cssClass }}" src="{{ '/assets/images/mechanical-mosquito-in-amber-light.webp' | relativeUrl(page.url) }}" alt="{{ alt }}" style="{{ style }}">
+{%- endmacro %}
+
+{% macro glow() -%}
+<div aria-hidden="true" class="art-glow"></div>
+{%- endmacro %}
+
+{% macro hero(page, kicker, heading, lead) -%}
+<section class="wrap subhero">
+<div class="subhero-copy"><div class="kicker">{{ kicker }}</div><h1>{{ heading }}</h1><p>{{ lead }}</p></div>
+<div class="subart">{{ glow() }}{{ artwork(page, "", " art-shadow") }}</div></section>
+{%- endmacro %}
+
+{% macro steps(items) -%}
+<ol class="steps">
+{%- for item in items -%}
+<li><div class="eyebrow">Step {{ loop.index }}</div><h3>{{ item.name }}</h3><p>{{ item.text | safe }}</p></li>
+{%- endfor -%}
+</ol>
+{%- endmacro %}
+
+{% macro copyButton() -%}
+<button type="button" class="copy" aria-live="polite">Copy</button>
+{%- endmacro %}
+
+{# Links at the end of a page; "Back to Home" is always the last one. #}
+{% macro moreLinks(page, links) -%}
+<section class="wrap sec more">
+{%- for link in links -%}
+<a class="btn" href="{{ link.url | relativeUrl(page.url) }}">{{ link.label }} →</a>
+{%- endfor -%}
+<a class="btn pri" href="{{ '/' | relativeUrl(page.url) }}">Back to Home</a></section>
+{%- endmacro %}

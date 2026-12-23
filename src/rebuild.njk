@@ -1,0 +1,27 @@
+---
+layout: base.njk
+styles: [subpage]
+title: "sdd-amber: Rebuild from your spec"
+description: "Rebuild your software with sdd-amber on a new model or stack: five steps from export to rebuild give the same behavior on new code, built from the spec."
+keywords: "sdd-amber, rebuild, rebuild-export, rebuild-import, new model, new stack, behavior tests"
+socialTitle: "New model. New stack. Same business."
+socialDescription: "The same behavior on new code, built from the spec and behavior tests instead of the old code."
+---
+{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{{ hero(page, "Rebuild", "New model. New stack. Same business.", "The same behavior on new code, built from the spec instead of the old code.") }}<section class="wrap block"><h2>Five steps</h2>{{ steps([
+  { name: "Export", text: "<code>rebuild-export</code> collects everything a rebuild needs." },
+  { name: "Init", text: "Create the spec in a new, empty project." },
+  { name: "Copy", text: "Copy the export folder into the new project." },
+  { name: "Import", text: "<code>rebuild-import</code> asks once what should change." },
+  { name: "Rebuild", text: "<code>rebuild</code> builds the software from the spec." }
+]) }}</section><section class="wrap block"><h2>The commands</h2><div class="flow cols"><div class="project old-project"><h3>Old project</h3><div class="code"><div class="head"><span>Claude Code</span>{{ copyButton() }}</div><pre><span class="com"># old project</span>
+/sdd-amber:rebuild-export</pre></div></div><div class="arr handover"><span style="white-space: nowrap">export folder</span><span aria-hidden="true" class="down">→</span></div><div class="project new-project"><h3>New, empty project</h3><div class="code"><div class="head"><span>Claude Code</span>{{ copyButton() }}</div><pre><span class="com"># new, empty project</span>
+/sdd-amber:init
+<span class="com"># copy &lt;old project&gt;/.amber/rebuild/export/ into .amber/rebuild/import/</span>
+/sdd-amber:rebuild-import
+/sdd-amber:rebuild</pre></div></div></div><p style="margin: 24px 0"><code>rebuild-import</code> asks once what should change. Answer for example “everything as it was” or “1 Node.js”.</p><div class="card result"><div class="eyebrow">What you get</div><p>The same behavior on new code, built from the spec and behavior tests instead of the old code.</p></div></section>
+{{- moreLinks(page, [
+  { url: "/skills/", label: "Skills" },
+  { url: "/new-project/", label: "New project" },
+  { url: "/existing-project/", label: "Existing project" }
+]) }}

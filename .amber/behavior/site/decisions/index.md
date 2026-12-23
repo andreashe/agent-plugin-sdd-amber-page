@@ -4,4 +4,5 @@
 
 | ID | Title | Status | Version |
 |---|---|---|---|
-| D00002 | Best-practice assumptions for project website | accepted | unreleased |
+| D00002 | Best-practice assumptions for project website | accepted | 0.1.0 |
+| D00003 | Best-practice assumptions made while building site (2026-12-23) | accepted | 0.1.0 |

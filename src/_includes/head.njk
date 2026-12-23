@@ -1,0 +1,38 @@
+{%- set pageTitle = title | required("title", "title", page) -%}
+{%- set pageDescription = description | required("description", "meta description", page) -%}
+{%- set pageKeywords = keywords | required("keywords", "meta keywords", page) -%}
+{%- set shareTitle = socialTitle | required("socialTitle", "social media title", page) -%}
+{%- set shareDescription = socialDescription | required("socialDescription", "social media description", page) -%}
+{%- set canonical = site.url + page.url.slice(1) -%}
+{%- set shareImage = site.url + site.socialImage.path -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}">
+<meta name="keywords" content="{{ pageKeywords }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relativeUrl(page.url) }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:title" content="{{ shareTitle }}">
+<meta property="og:description" content="{{ shareDescription }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ shareImage }}">
+<meta property="og:image:width" content="{{ site.socialImage.width }}">
+<meta property="og:image:height" content="{{ site.socialImage.height }}">
+<meta property="og:image:alt" content="{{ site.socialImage.alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ shareTitle }}">
+<meta name="twitter:description" content="{{ shareDescription }}">
+<meta name="twitter:image" content="{{ shareImage }}">
+<meta name="twitter:image:alt" content="{{ site.socialImage.alt }}">
+<script type="application/ld+json">
+{{ page | structuredData(site, pageTitle, pageDescription) | safe }}
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relativeUrl(page.url) }}">
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | relativeUrl(page.url) }}">
+{%- for style in styles %}
+<link rel="stylesheet" href="{{ ('/assets/css/' + style + '.css') | relativeUrl(page.url) }}">
+{%- endfor %}
+<script src="{{ '/assets/js/copy-buttons.js' | relativeUrl(page.url) }}" defer></script>

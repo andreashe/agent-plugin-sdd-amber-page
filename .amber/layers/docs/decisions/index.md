@@ -4,3 +4,4 @@
 
 | ID | Title | Status | Version |
 |---|---|---|---|
+| D00004 | Open review findings after implement run implement-2026-12-23T17-01-21 | shortcut | 0.1.0 |

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-23
+
+### Added
+
+#### Project website as a static Eleventy site
+
+- Six pages: Home, Skills, New project, Rebuild, Existing project and Integrations, with the content of the design and readable without JavaScript (site-1, copy-1, copy-F2).
+- The same header, menu and footer on every page, with the current page marked in the menu (site-2, site-3).
+- The same build works at the root of a web server and in a sub-folder, with relative internal links that all lead to an existing target (site-4, site-5, site-F1).
+- Pages load files from the website itself only, with no third-party resources (site-6, site-F2).
+- Copy buttons on all command blocks, with a fallback when the clipboard is unavailable (site-7).
+- Title, description, keywords, canonical URL, Open Graph and X/Twitter tags and structured data on every page (site-8, site-9, site-10, site-F3).
+- `sitemap.xml` and `robots.txt` (site-11).
+- English alternative texts for images that carry information (site-12).
+- The build stops with a clear message when a page lacks required metadata (site-13).
+- Dark theme that looks and reflows like the design; the light and follow-the-system variants can be chosen in one central setting (design-1, design-2, design-F1).
+- Self-hosted fonts with their licenses, including German umlauts (design-3, design-F2).
+- Social preview picture and favicon made from the design (design-4, design-5, design-F3).
+- Static site built with Eleventy on Node.js 24 or newer, with locked dependencies, shared layout includes and one central site URL (tech-1, tech-2, tech-3, tech-4, tech-5, tech-6, tech-7, tech-9, tech-F1, tech-F2, tech-F3, tech-F4).
+- Commands for the local preview, the production build and the tests: `npm start`, `npm run build`, `npm test` (tech-8).
+- GitHub Actions workflow that tests, builds and publishes the website to GitHub Pages after each push to `main` (operations-1, operations-2, operations-F1).
+- README for readers without Node.js or Eleventy experience, including the limits of `robots.txt` on a project site; all added texts are in English (docs-3, docs-F1, copy-2, copy-F1).

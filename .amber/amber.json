@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "projectVersion": "0.0.0",
+  "projectVersion": "0.1.0",
   "layers": [
     "design",
     "tech",
@@ -10,8 +10,15 @@
     "linting"
   ],
   "areaPaths": {},
-  "testPaths": [],
-  "testCommand": null,
+  "testPaths": [
+    "**/*.test.js",
+    "**/*.spec.js",
+    "tests/**"
+  ],
+  "testCommand": [
+    "npm",
+    "test"
+  ],
   "testReport": null,
   "testRuleTagPattern": "\\[(?P<rule>[a-z][a-z0-9-]*-F?[0-9]+)\\]",
   "models": {

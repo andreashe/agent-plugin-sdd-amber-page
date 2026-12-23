@@ -1,0 +1,64 @@
+---
+layout: base.njk
+styles: [home]
+title: "sdd-amber: Keep your intent future-proof"
+description: "sdd-amber stores your intent in a plain-language spec next to your code, so you can rebuild on a new model or stack without losing business requirements."
+keywords: "sdd-amber, spec-driven development, Claude Code plugin, plain-language spec, rebuild from spec"
+socialTitle: "Keep your intent future-proof with sdd-amber"
+socialDescription: "Build with any AI model today. Rebuild with a better one tomorrow, on any tech stack, without losing a single business requirement."
+---
+{% from "macros.njk" import artwork, glow, copyButton %}
+<section class="herosec">
+<div class="hero-art">{{ glow() }}{{ artwork(page, "A mechanical mosquito preserved in glowing amber", " art-shadow") }}</div>
+<div class="wrap hero-wrap">
+<div class="herocopy">
+<div class="kicker">Spec-driven development</div>
+<h1>Keep your intent <span class="hl">future-proof.</span></h1>
+<p>Build with any AI model today. Rebuild with a better one tomorrow, on any tech stack, without losing a single business requirement.</p>
+<div class="actions"><a class="btn pri" href="{{ '/#install' | relativeUrl(page.url) }}">Install in two commands</a><a class="btn" href="{{ '/new-project/' | relativeUrl(page.url) }}">See how it works</a></div>
+</div></div>
+</section>
+
+<section class="wrap sec statement">
+<p class="big">Keep the <em>what</em> and the <em>why</em>.<br>Let AI write the <em>how</em>.<br><span class="hl">Every new model knows what you meant.</span></p>
+<p class="statement-note"><strong>sdd-amber</strong> stores your intent in a plain-language spec, right next to your code. Like amber, it keeps what is inside intact.</p>
+</section>
+
+<section class="wrap sec"><h2 style="margin-bottom: 24px">Code changes. Intent stays.</h2><ul class="checks">
+{%- for item in [
+  { title: "New model. New stack. Same business.", text: "Switch models, languages or frameworks; your rules and their reasons carry over." },
+  { title: "Your intent outlives your code", text: "What you want, and why, stays in plain language." },
+  { title: "Works on the project you already have", text: "Recovers rules and their background from code, comments and history." },
+  { title: "Proven by tests", text: "Every rule has a behavior test. Done means the tests pass." },
+  { title: "Hands-off building", text: "Questions are settled up front. Then features build from start to finish." },
+  { title: "No documentation chore", text: "The spec stays current while you work." }
+] -%}
+<li><span class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div></li>
+{%- endfor -%}
+</ul></section>
+
+<section id="install" class="wrap sec"><div class="card install">
+<div class="install-intro"><div class="kicker">Get started</div><h2>Start preserving what matters.</h2><a class="btn" href="{{ site.repository }}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>Project on GitHub</a></div>
+<div class="install-commands"><div class="code"><div class="head"><span>terminal</span>{{ copyButton() }}</div><pre>claude plugin marketplace add andreashe/agent-plugin-sdd-amber
+claude plugin install sdd-amber@sdd-amber-marketplace</pre></div>
+<p>Then start with <code>/sdd-amber:init</code>.</p></div>
+<p class="install-needs">Needs Claude Code 2.1.353 or newer (CLI, IDE extensions or Agent SDK; not claude.ai or Cowork) and Python 3.9 or newer, standard library only. On Windows: Git Bash. Git is only read; the plugin never commits, pushes or tags.</p>
+</div></section>
+
+<section class="wrap sec"><h2 style="margin-bottom: 32px">Sounds familiar?</h2><div class="tiles">
+{%- for tile in [
+  { url: "/rebuild/", title: "“A much better model just came out.”", text: "Rebuild on it from your spec instead of inheriting old shortcuts." },
+  { url: "/rebuild/", title: "“We need to move to another stack.”", text: "Go to Node.js, or wherever you like, and take every documented rule with you." },
+  { url: "/existing-project/", title: "“Nobody knows why the code does that.”", text: "Extract the rules and their background from the existing project." },
+  { url: "/existing-project/", title: "“I vibe-coded a prototype and now it matters.”", text: "Turn it into written rules with tests behind them." },
+  { url: "/new-project/", title: "“I want to write down wishes and come back to software.”", text: "Collect them, answer the open questions once, let it build." },
+  { url: "/skills/", title: "“What exactly was implemented?”", text: "An audit directory with audit files lets you trace exactly what was built." },
+  { url: "/existing-project/", title: "“The developer who knew it all has left.”", text: "The reasons stay in the repository." }
+] -%}
+<a href="{{ tile.url | relativeUrl(page.url) }}" class="tile"><h3>{{ tile.title }}</h3><span class="tile-text">{{ tile.text }}</span><span class="tile-more">See how →</span></a>
+{%- endfor -%}
+</div></section>
+
+<section class="wrap sec"><div class="card teaser">
+<div class="teaser-copy"><div class="kicker">Integrations</div><h2>Ready to run on its own.</h2><p>Automate the skills, for example on Amazon Bedrock AgentCore, and follow the progress through JSON files.</p></div>
+<a class="btn" href="{{ '/integrations/' | relativeUrl(page.url) }}">Explore integrations →</a></div></section>

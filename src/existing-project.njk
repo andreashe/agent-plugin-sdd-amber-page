@@ -1,0 +1,25 @@
+---
+layout: base.njk
+styles: [subpage]
+title: "sdd-amber: Use it on an existing project"
+description: "Find out why your code does that: sdd-amber recovers rules and their background from the project you already have, in five steps and four commands."
+keywords: "sdd-amber, existing project, extract rules, background, resolve, spec"
+socialTitle: "Find out why your code does that."
+socialDescription: "Recover the rules and their background from the project you already have with sdd-amber."
+---
+{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{{ hero(page, "Existing project", "Find out why your code does that.", "Recover the rules and their background from the project you already have.") }}<section class="wrap block"><h2>Five steps</h2>{{ steps([
+  { name: "init", text: "Creates the spec and proposes areas." },
+  { name: "presets", text: "Adds standard practices such as documentation." },
+  { name: "extract", text: "Recovers candidate rules from your existing project." },
+  { name: "resolve", text: "Decides the findings by itself, without questions." },
+  { name: "daily development", text: "Keep working; the spec stays current." }
+]) }}</section><section class="wrap block"><h2>The commands</h2><div class="code"><div class="head"><span>Claude Code</span>{{ copyButton() }}</div><pre>/sdd-amber:init
+/sdd-amber:presets docs-split
+/sdd-amber:extract
+/sdd-amber:resolve</pre></div><div class="result-wrap"><div class="card result"><div class="eyebrow">What you get</div><p>A spec of the software you already have. <code>resolve</code> decides the findings by itself, without questions.</p></div></div></section>
+{{- moreLinks(page, [
+  { url: "/skills/", label: "Skills" },
+  { url: "/new-project/", label: "New project" },
+  { url: "/rebuild/", label: "Rebuild" }
+]) }}
