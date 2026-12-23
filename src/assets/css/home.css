@@ -34,4 +34,8 @@
 .teaser-copy{display:flex;flex-direction:column;gap:12px;max-width:640px}
 .teaser-copy p{color:var(--muted);font-size:18px;line-height:29px}
 
-@media (max-width:900px){.herosec{display:flex;flex-direction:column}.hero-art{position:relative;top:0;width:80%;align-self:flex-end}.herocopy{padding-top:8px}}
+/* Up to full HD width the statement follows the hero closely. The hero is only as tall as its
+   content, and the artwork box takes its size from the hero so that it never reaches the statement. */
+@media (max-width:1920px){.herosec{min-height:0}.hero-art{height:calc(100% + 100px);width:auto;min-width:0;max-width:min(56%,860px);aspect-ratio:864/890}.statement{padding-top:48px}}
+
+@media (max-width:900px){.herosec{display:flex;flex-direction:column}.hero-art{position:relative;top:0;width:80%;height:auto;max-width:860px;aspect-ratio:auto;align-self:flex-end}.herocopy{padding-top:8px}}

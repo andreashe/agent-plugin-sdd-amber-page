@@ -6,7 +6,7 @@
 
 | Event | Feature | Date | Status | Requirements | Rules |
 |---|---|---|---|---|---|
-| E00001 | Project website as a static Eleventy site | 2026-12-23 | partial | 23 of 24 done | 48 |
+| E00001 | Project website as a static Eleventy site | 2026-12-23 | partial | 29 of 30 done | 64 |
 
 ## Architecture decisions
 

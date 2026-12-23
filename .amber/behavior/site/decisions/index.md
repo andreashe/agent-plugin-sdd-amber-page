@@ -6,3 +6,6 @@
 |---|---|---|---|
 | D00002 | Best-practice assumptions for project website | accepted | 0.1.0 |
 | D00003 | Best-practice assumptions made while building site (2026-12-23) | accepted | 0.1.0 |
+| D00005 | New logo mark, product name in titles, output folder dist, tighter Home spacing | accepted | 0.2.0 |
+| D00006 | Best-practice assumptions for the branding and layout changes | accepted | 0.2.0 |
+| D00007 | Best-practice assumptions made while building site (2026-12-23) | accepted | 0.2.0 |

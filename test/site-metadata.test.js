@@ -12,46 +12,54 @@ const read = () => PAGES.map((page) => ({ page, document: documentOf(page.file) 
 const assertUnique = (values, what) => assert.equal(new Set(values).size, values.length, `${what} must differ per page`);
 const canonicalHref = (document) => document.querySelector('link[rel="canonical"]')?.getAttribute('href');
 
-test('[site-8] every page declares language en, a responsive viewport and the favicon', () => {
+/** Any spelling of the product name, so that a title can be held to the one proper spelling. */
+const PRODUCT_NAME = /sdd[\s_-]*amber/gi;
+
+test('[site-16] every page has language, viewport, favicon, an own "SDD Amber" title, description, keywords and canonical URL', () => {
   const { files } = build();
-  for (const { page, document } of read()) {
-    assert.equal(document.documentElement.getAttribute('lang'), 'en', page.address);
-    assert.match(meta(document, 'viewport'), /width\s*=\s*device-width/, page.address);
-    const icon = document.querySelector('link[rel~="icon"]');
-    assert.ok(icon, `${page.address}: favicon`);
-    assert.ok(files.includes(resolveRef(page.file, icon.getAttribute('href')).target), `${page.address}: favicon file`);
-  }
-});
-
-test('[site-8] every page has its own title of at most 60 characters containing "sdd-amber"', () => {
-  const titles = read().map(({ document }) => document.title.trim());
-  for (const title of titles) {
-    assert.ok(title.length <= 60, title);
-    assert.ok(title.includes('sdd-amber'), title);
-  }
-  assertUnique(titles, 'titles');
-});
-
-test('[site-8] every page has its own description (70 to 160 characters) and keywords', () => {
   const pages = read();
-  const descriptions = pages.map(({ document }) => meta(document, 'description'));
-  for (const d of descriptions) assert.ok(d.length >= 70 && d.length <= 160, `${d.length}: ${d}`);
-  assertUnique(descriptions, 'descriptions');
-  const keywords = pages.map(({ document }) => meta(document, 'keywords'));
-  for (const k of keywords) assert.ok(k.length > 0, 'keywords');
-  assertUnique(keywords, 'keywords');
+  for (const { page, document } of pages) {
+    const where = page.address;
+    const title = document.title.trim();
+    assert.ok(title.includes('SDD Amber'), `${where}: title "${title}"`);
+    assert.ok(title.length <= 60, `${where}: title "${title}"`);
+
+    assert.equal(document.documentElement.getAttribute('lang'), 'en', where);
+    assert.match(meta(document, 'viewport'), /width\s*=\s*device-width/, where);
+    const icon = document.querySelector('link[rel~="icon"]');
+    assert.ok(icon, `${where}: favicon`);
+    assert.ok(files.includes(resolveRef(page.file, icon.getAttribute('href')).target), `${where}: favicon file`);
+
+    const description = meta(document, 'description');
+    assert.ok(description.length >= 70 && description.length <= 160, `${description.length}: ${description}`);
+    const keywords = meta(document, 'keywords');
+    assert.ok(keywords.length > 0, `${where}: keywords`);
+    // Descriptions and keywords keep the identifier.
+    assert.doesNotMatch(`${description} ${keywords}`, /SDD Amber/i, where);
+
+    assert.equal(canonicalHref(document), canonicalOf(page), where);
+  }
+  assertUnique(pages.map((p) => p.document.title.trim()), 'titles');
+  assertUnique(pages.map((p) => meta(p.document, 'description')), 'descriptions');
+  assertUnique(pages.map((p) => meta(p.document, 'keywords')), 'keywords');
 });
 
-test('[site-8] the canonical URL is the site URL followed by the page address', () => {
-  for (const { page, document } of read()) assert.equal(canonicalHref(document), canonicalOf(page), page.address);
+test('[site-16] page titles and social media titles never say "sdd-amber" and name the product "SDD Amber"', () => {
+  for (const { page, document } of read()) {
+    const titles = [document.title, meta(document, 'og:title'), meta(document, 'twitter:title')];
+    for (const title of titles) {
+      assert.doesNotMatch(title, /sdd-amber/i, `${page.address}: "${title}"`);
+      for (const name of title.match(PRODUCT_NAME) || []) assert.equal(name, 'SDD Amber', `${page.address}: "${title}"`);
+    }
+  }
 });
 
-test('[site-9] every page carries the Open Graph tags', () => {
+test('[site-17] every page carries the Open Graph tags with site name "SDD Amber"', () => {
   const pages = read();
   for (const { page, document } of pages) {
     const og = (name) => meta(document, `og:${name}`);
     assert.equal(og('type'), 'website', page.address);
-    assert.equal(og('site_name'), 'sdd-amber');
+    assert.equal(og('site_name'), 'SDD Amber', page.address);
     assert.equal(og('locale'), 'en_US');
     assert.equal(og('url'), canonicalOf(page));
     for (const name of ['title', 'description', 'image:alt']) assert.ok(og(name), `${page.address}: og:${name}`);
@@ -62,16 +70,22 @@ test('[site-9] every page carries the Open Graph tags', () => {
   assertUnique(pages.map((p) => meta(p.document, 'og:description')), 'og:description');
 });
 
-test('[site-9] every page carries the X/Twitter card tags', () => {
+function assertNamesProduct(alt, where) {
+  assert.ok(alt.includes('SDD Amber'), `${where}: "${alt}"`);
+  assert.doesNotMatch(alt, /sdd-amber/i, `${where}: "${alt}"`);
+}
+
+test('[site-17] every page carries the X/Twitter card tags, the picture described as "SDD Amber"', () => {
   for (const { page, document } of read()) {
     assert.equal(meta(document, 'twitter:card'), 'summary_large_image', page.address);
     for (const name of ['title', 'description', 'image', 'image:alt']) {
       assert.ok(meta(document, `twitter:${name}`), `${page.address}: twitter:${name}`);
     }
+    assertNamesProduct(meta(document, 'twitter:image:alt'), `${page.address}: twitter:image:alt`);
   }
 });
 
-test('[site-9] the preview picture is shared, absolute, present and has the declared size', () => {
+test('[site-17] the preview picture is shared, absolute, present, of the declared size and described as "SDD Amber"', () => {
   const pages = read();
   const image = meta(pages[0].document, 'og:image');
   assert.ok(image.startsWith(SITE_URL), image);
@@ -85,6 +99,7 @@ test('[site-9] the preview picture is shared, absolute, present and has the decl
     assert.equal(meta(document, 'twitter:image'), image, page.address);
     assert.equal(Number(meta(document, 'og:image:width')), png.readUInt32BE(16), 'width');
     assert.equal(Number(meta(document, 'og:image:height')), png.readUInt32BE(20), 'height');
+    assertNamesProduct(meta(document, 'og:image:alt'), `${page.address}: og:image:alt`);
   }
 });
 
@@ -129,9 +144,17 @@ test('[site-10] every page describes itself as a WebPage that belongs to the Web
 test('[site-10] Home also describes the plugin as SoftwareSourceCode with repository and MIT license', () => {
   const code = jsonLd(documentOf('index.html')).ofType('SoftwareSourceCode');
   assert.ok(code, 'SoftwareSourceCode');
-  assert.match(code.name, /sdd-amber/);
+  assert.ok(code.name, 'name');
   assert.equal(code.codeRepository, REPO_URL);
   assert.match(JSON.stringify(code.license), /\bMIT\b|licen[sc]es?\/mit/i);
+});
+
+test('[site-17] the structured data names the product "SDD Amber" as WebSite and SoftwareSourceCode', () => {
+  for (const { page, document } of read()) {
+    const ld = jsonLd(document);
+    assert.equal(ld.deref(ld.ofType('WebPage')?.isPartOf)?.name, 'SDD Amber', `${page.address}: WebSite name`);
+  }
+  assert.equal(jsonLd(documentOf('index.html')).ofType('SoftwareSourceCode')?.name, 'SDD Amber');
 });
 
 test('[site-10] the structured data states no ratings, prices, authors or other extra facts', () => {

@@ -14,16 +14,24 @@ const commands = (root) => [...root.querySelectorAll('pre')]
   .map((pre) => pre.textContent.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trim());
 const squeeze = (text) => text.replace(/\s+/g, '');
 
-test('[site-1] the website has exactly the six pages at their addresses', () => {
-  const html = build().files.filter((f) => f.endsWith('.html')).sort();
-  assert.deepEqual(html, PAGES.map((p) => p.file).sort());
-});
+/** The design page as the website has to show it: only the name beside the header mark differs. */
+function expectedDesign(page) {
+  const design = designRoot(page);
+  const name = design.querySelector('header a[href="Main.dc.html"] span');
+  assert.equal(textOf(name), 'sdd-amber', `${page.design}: name beside the mark in the design`);
+  name.textContent = 'SDD Amber';
+  return design;
+}
 
 for (const page of PAGES) {
-  test(`[site-1] ${page.address} shows the text, headings, tables and order of design page ${page.design} without JavaScript`, () => {
+  test(`[site-14] ${page.address} is one of exactly six pages and shows design page ${page.design}, named "SDD Amber" beside the mark, without JavaScript`, () => {
+    const html = build().files.filter((f) => f.endsWith('.html')).sort();
+    assert.deepEqual(html, PAGES.map((p) => p.file).sort(), 'exactly the six pages');
+
     // The raw HTML is parsed without running any script.
     const body = documentOf(page.file).body;
-    const design = designRoot(page);
+    const design = expectedDesign(page);
+    assert.equal(textOf(body.querySelector('header a')), 'SDD Amber', 'name beside the header mark');
     assert.deepEqual(headings(body), headings(design), 'headings');
     assert.deepEqual(tables(body), tables(design), 'tables');
     assert.deepEqual(blocks(body), blocks(design), 'paragraphs and cells');
@@ -41,12 +49,13 @@ function assertOpensRepository(link, where) {
 }
 
 for (const page of PAGES) {
-  test(`[site-2] ${page.address} has the shared header with logo, name and menu`, () => {
-    const header = documentOf(page.file).querySelector('header');
+  test(`[site-15] ${page.address} has the shared header (mark, "SDD Amber", menu) and footer`, () => {
+    const document = documentOf(page.file);
+    const header = document.querySelector('header');
     assert.ok(header, 'header');
-    const brand = [...header.querySelectorAll('a')].find((a) => textOf(a) === 'sdd-amber');
-    assert.ok(brand, 'a link named sdd-amber');
-    assert.ok(brand.querySelector('svg, img'), 'the logo is part of that link');
+    const brand = [...header.querySelectorAll('a')].find((a) => textOf(a) === 'SDD Amber');
+    assert.ok(brand, 'a link named SDD Amber');
+    assert.ok(brand.querySelector('svg, img'), 'the logo mark is part of that link');
     assert.equal(resolveRef(page.file, brand.getAttribute('href')).target, 'index.html');
 
     const entries = [...header.querySelectorAll('nav a')];
@@ -55,10 +64,8 @@ for (const page of PAGES) {
       assert.equal(resolveRef(page.file, entries[i].getAttribute('href')).target, target.file, target.menu);
     });
     assertOpensRepository(entries.at(-1), 'header GitHub entry');
-  });
 
-  test(`[site-2] ${page.address} has the shared footer`, () => {
-    const footer = documentOf(page.file).querySelector('footer');
+    const footer = document.querySelector('footer');
     assert.ok(footer, 'footer');
     assert.equal(textOf(footer).replace(/\s+/g, ''), 'MITLicenseGitHubApluginforClaudeCode');
     const link = [...footer.querySelectorAll('a')].find((a) => textOf(a) === 'GitHub');

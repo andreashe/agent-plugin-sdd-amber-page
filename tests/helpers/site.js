@@ -45,7 +45,7 @@ process.on('exit', () => {
 function copyProject() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sdd-amber-site-'));
   tempDirs.push(dir);
-  const skip = new Set(['node_modules', '_site', '.git', '.design', '.amber', '.idea']);
+  const skip = new Set(['node_modules', 'dist', '.git', '.design', '.amber', '.idea']);
   for (const name of fs.readdirSync(ROOT)) {
     if (!skip.has(name)) fs.cpSync(path.join(ROOT, name), path.join(dir, name), { recursive: true });
   }
@@ -74,10 +74,10 @@ function build() {
   if (!cached) {
     const project = copyProject();
     const result = runBuild(project);
-    cached = { project, dir: path.join(project, '_site'), ...result };
+    cached = { project, dir: path.join(project, 'dist'), ...result };
   }
   assert.equal(cached.status, 0, `\`npm run build\` must succeed:\n${cached.output.slice(-2000)}`);
-  assert.ok(fs.existsSync(cached.dir), 'the build must write the site to _site/');
+  assert.ok(fs.existsSync(cached.dir), 'the build must write the site to dist/');
   return { ...cached, files: listFiles(cached.dir) };
 }
 

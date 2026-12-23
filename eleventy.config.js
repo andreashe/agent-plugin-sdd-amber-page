@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const OUTPUT = '_site';
+const OUTPUT = 'dist';
 
 /** Relative reference from the page at `from` to the site address `to` (both start with "/"). */
 function relativeUrl(to, from) {

@@ -17,10 +17,15 @@
       "sources": [
         {
           "path": ".amber/inbox/archive/2026-12-23/request-2026-12-23-1.md"
+        },
+        {
+          "path": ".amber/inbox/archive/2026-12-23/request-2026-12-23-2.md"
         }
       ],
       "status": "partial",
-      "changes": [],
+      "changes": [
+        "E00002"
+      ],
       "requirements": [
         {
           "id": "E00001.R1",
@@ -444,12 +449,121 @@
           "rules": [],
           "status": "done",
           "anchor": "E00001.R24"
+        },
+        {
+          "id": "E00002.R1",
+          "text": "The header and site identity use the supplied drawing as logo mark in place of the drop.",
+          "reason": "The project has its own mark.",
+          "from": {
+            "source": 1,
+            "lines": [
+              8
+            ]
+          },
+          "rules": [
+            "design-7",
+            "design-F4",
+            "design-F5",
+            "design-6"
+          ],
+          "status": "done",
+          "anchor": "E00002.R1"
+        },
+        {
+          "id": "E00002.R2",
+          "text": "A favicon derived from that drawing takes the place of the current one.",
+          "reason": "Browser tabs show the same mark.",
+          "from": {
+            "source": 1,
+            "lines": [
+              9
+            ]
+          },
+          "rules": [
+            "design-7",
+            "design-F4"
+          ],
+          "status": "done",
+          "anchor": "E00002.R2"
+        },
+        {
+          "id": "E00002.R3",
+          "text": "Wherever a title names the product, it is written SDD Amber.",
+          "reason": "Reads as a proper name.",
+          "from": {
+            "source": 1,
+            "lines": [
+              11
+            ]
+          },
+          "rules": [
+            "site-14",
+            "site-15",
+            "site-16",
+            "site-17",
+            "copy-3",
+            "copy-F3",
+            "copy-F4"
+          ],
+          "status": "done",
+          "anchor": "E00002.R3"
+        },
+        {
+          "id": "E00002.R4",
+          "text": "Build output goes to dist, replacing the former folder everywhere.",
+          "reason": "The user's chosen folder name.",
+          "from": {
+            "source": 1,
+            "lines": [
+              13
+            ]
+          },
+          "rules": [
+            "tech-10",
+            "tech-11",
+            "tech-F5",
+            "docs-4"
+          ],
+          "status": "done",
+          "anchor": "E00002.R4"
+        },
+        {
+          "id": "E00002.R5",
+          "text": "Up to 1920 px the Home statement has a smaller top padding.",
+          "reason": "The gap is too large on such screens.",
+          "from": {
+            "source": 1,
+            "lines": [
+              15
+            ]
+          },
+          "rules": [
+            "design-8"
+          ],
+          "status": "done",
+          "anchor": "E00002.R5"
+        },
+        {
+          "id": "E00002.R6",
+          "text": "On those screens the hero takes no more height than needed, so the statement follows closely.",
+          "reason": "A tall hero widens the gap.",
+          "from": {
+            "source": 1,
+            "lines": [
+              16
+            ]
+          },
+          "rules": [
+            "design-8"
+          ],
+          "status": "done",
+          "anchor": "E00002.R6"
         }
       ],
       "rules": [
         {
           "id": "site-1",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -461,7 +575,7 @@
         },
         {
           "id": "site-2",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -533,7 +647,7 @@
         },
         {
           "id": "site-8",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -545,7 +659,7 @@
         },
         {
           "id": "site-9",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -641,7 +755,7 @@
         },
         {
           "id": "design-1",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
@@ -689,7 +803,7 @@
         },
         {
           "id": "design-5",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
@@ -701,7 +815,7 @@
         },
         {
           "id": "design-F1",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
@@ -749,7 +863,7 @@
         },
         {
           "id": "tech-2",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
@@ -821,7 +935,7 @@
         },
         {
           "id": "tech-8",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
@@ -894,7 +1008,7 @@
         },
         {
           "id": "copy-1",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -930,7 +1044,7 @@
         },
         {
           "id": "copy-F2",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -978,7 +1092,7 @@
         },
         {
           "id": "docs-1",
-          "status": "planned",
+          "status": "removed",
           "since": "—",
           "verify": "review",
           "spec": ".amber/layers/docs/spec.md",
@@ -1023,18 +1137,215 @@
             "E00001.R22"
           ],
           "rationale": "A person who never used these tools must be able to run and maintain the site."
+        },
+        {
+          "id": "site-14",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-14",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "The design remains the source of the page content, and visitors need the same orientation everywhere; only the displayed product name differs from the design."
+        },
+        {
+          "id": "site-15",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-15",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "The design remains the source of the page content, and visitors need the same orientation everywhere; only the displayed product name differs from the design."
+        },
+        {
+          "id": "site-16",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-16",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "Wherever the product is presented by name as a heading of the site, it should read as a proper name instead of the technical identifier."
+        },
+        {
+          "id": "site-17",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-17",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "Wherever the product is presented by name as a heading of the site, it should read as a proper name instead of the technical identifier."
+        },
+        {
+          "id": "design-6",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-6",
+          "requirements": [
+            "E00002.R1"
+          ],
+          "rationale": "The finished design stays the reference for everything the user has not asked to change."
+        },
+        {
+          "id": "design-7",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-7",
+          "requirements": [
+            "E00002.R1",
+            "E00002.R2"
+          ],
+          "rationale": "The project has its own mark, which takes the place of the generic drop in header and browser tab. The source file is `.amber/inbox/plugin-amber.svg`."
+        },
+        {
+          "id": "design-8",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-8",
+          "requirements": [
+            "E00002.R5",
+            "E00002.R6"
+          ],
+          "rationale": "On smaller screens the tall hero and the large padding leave too big a gap before the statement."
+        },
+        {
+          "id": "design-F4",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-F4",
+          "requirements": [
+            "E00002.R1",
+            "E00002.R2"
+          ],
+          "rationale": "The project has its own mark, which takes the place of the generic drop in header and browser tab. The source file is `.amber/inbox/plugin-amber.svg`."
+        },
+        {
+          "id": "design-F5",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-F5",
+          "requirements": [
+            "E00002.R1"
+          ],
+          "rationale": "The finished design stays the reference for everything the user has not asked to change."
+        },
+        {
+          "id": "copy-3",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-3",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "As a title the product should read as a proper name; the settled content otherwise stays."
+        },
+        {
+          "id": "copy-F3",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F3",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "As a title the product should read as a proper name; the settled content otherwise stays."
+        },
+        {
+          "id": "copy-F4",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F4",
+          "requirements": [
+            "E00002.R3"
+          ],
+          "rationale": "As a title the product should read as a proper name; the settled content otherwise stays."
+        },
+        {
+          "id": "tech-10",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-10",
+          "requirements": [
+            "E00002.R4"
+          ],
+          "rationale": "The user wants the output folder to be called `dist`."
+        },
+        {
+          "id": "tech-11",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-11",
+          "requirements": [
+            "E00002.R4"
+          ],
+          "rationale": "The user wants the output folder to be called `dist`."
+        },
+        {
+          "id": "tech-F5",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-F5",
+          "requirements": [
+            "E00002.R4"
+          ],
+          "rationale": "The user wants the output folder to be called `dist`."
+        },
+        {
+          "id": "docs-4",
+          "status": "implemented",
+          "since": "0.2.0",
+          "verify": "review",
+          "spec": ".amber/layers/docs/spec.md",
+          "anchor": "docs-4",
+          "requirements": [
+            "E00002.R4"
+          ],
+          "rationale": "A person who never used these tools must be able to run and maintain the site, with the output folder named as the build now names it."
         }
       ],
       "counts": {
-        "implemented": 46,
+        "implemented": 51,
         "shortcut": 0,
-        "planned": 2,
-        "removed": 0,
-        "reviewOnly": 32
+        "planned": 1,
+        "removed": 12,
+        "reviewOnly": 36
       },
       "decisions": [
         "D00001",
-        "D00002"
+        "D00002",
+        "D00005",
+        "D00006"
       ],
       "releasedIn": null
     }

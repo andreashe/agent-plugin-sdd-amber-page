@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- README covering requirements, setup, local preview, production build, maintenance, deployment and troubleshooting (docs-4).
+
+### Changed
+
+- The product is named "SDD Amber" in the header, page titles, social media titles, site name, structured data and preview picture; body text, commands, keywords, descriptions and addresses keep `sdd-amber` (site-14, site-15, site-16, site-17, copy-3, copy-F3, copy-F4; replaces site-1, site-2, site-8, site-9, copy-1, copy-F2).
+- New logo mark with the mosquito in amber in the header, as the favicon and in the social preview picture; it replaces the drop symbol (design-7, design-F4; replaces design-5).
+- Less space between the hero and the statement on the Home page at widths up to 1920 px; everything else still follows the design (design-6, design-8, design-F5; replaces design-1, design-F1).
+- The production build is written to `dist/` instead of `_site/`, starting from an empty folder (tech-10, tech-11, tech-F5; replaces tech-2, tech-8).
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

@@ -1,4 +1,4 @@
-# Website of sdd-amber
+# Website of SDD Amber
 
 The public website of the [sdd-amber](https://github.com/andreashe/agent-plugin-sdd-amber) plugin for Claude Code, published at <https://andreashe.github.io/agent-plugin-sdd-amber-page/>.
 
@@ -12,7 +12,7 @@ It is a static website: [Eleventy](https://www.11ty.dev/), a small program that 
 
 ### Installation
 
-**Windows:** install Git from <https://git-scm.com/download/win> and the Node.js 24 LTS installer from <https://nodejs.org/en/download>. With the Windows package manager the same is:
+**Windows:** install Git from <https://git-scm.com/download/win> and the LTS installer of Node.js (version 24 or newer) from <https://nodejs.org/en/download>. With the Windows package manager the same is:
 
 ```
 winget install Git.Git
@@ -67,7 +67,7 @@ Open <http://localhost:8080/> in a browser. The page reloads by itself when you 
 npm run build
 ```
 
-The finished website is written to `_site/`. That folder is created anew on every build and is not committed. Its links are relative, so the same files work at the root of a web server and in a sub-folder.
+The finished website is written to `dist/`. That folder is created anew on every build and is not committed. Its links are relative, so the same files work at the root of a web server and in a sub-folder.
 
 `npm test` builds the website and then checks it.
 
@@ -79,8 +79,9 @@ The finished website is written to `_site/`. That folder is created anew on ever
 |---|---|
 | `src/*.njk` | One file per page |
 | `src/_includes/` | Shared parts: layout (`base.njk`), metadata (`head.njk`), header, footer, repeated blocks (`macros.njk`) |
-| `src/_data/site.js` | Site address, menu entries, theme, preview picture |
+| `src/_data/site.js` | Product name, site address, menu entries, theme, preview picture |
 | `src/assets/` | Stylesheets, fonts, images and the script of the copy buttons |
+| `src/assets/images/amber-mosquito-mark.svg` | The logo mark, shown in the header and used as the favicon (the small picture in the browser tab) |
 | `.design/` | The original design, kept for comparison. The build does not read it. |
 | `tools/social-preview.html` | Source of the picture shown when a link is shared |
 
@@ -93,7 +94,7 @@ The finished website is written to `_site/`. That folder is created anew on ever
    ---
    layout: base.njk
    styles: [subpage]
-   title: "sdd-amber: My page"
+   title: "SDD Amber: My page"
    description: "One or two sentences about the page, 70 to 160 characters long."
    keywords: "sdd-amber, first keyword, second keyword"
    socialTitle: "Title shown when the link is shared"
@@ -101,7 +102,7 @@ The finished website is written to `_site/`. That folder is created anew on ever
    ---
    ```
 
-3. Write the content of the page in HTML below the block. Title and description must differ from those of the other pages, and the title may have at most 60 characters.
+3. Write the content of the page in HTML below the block. Title and description must differ from those of the other pages, and the title may have at most 60 characters. In `title` and `socialTitle` the product is called "SDD Amber"; descriptions, keywords and the text of the page call it `sdd-amber`.
 4. Add the page to the menu in `src/_data/site.js`.
 5. Write links to other pages and files as `{{ '/skills/' | relativeUrl(page.url) }}`, so that they work in every folder.
 
@@ -112,6 +113,14 @@ The sitemap lists the new page by itself. The tests in `test/` expect exactly th
 - Menu entries and their order: `menu` in `src/_data/site.js`. The entry of the current page is marked automatically.
 - Header and the GitHub menu entry: `src/_includes/header.njk`.
 - Footer: `src/_includes/footer.njk`.
+- Name beside the logo: `name` in `src/_data/site.js`. The same value is the site name that search engines and link previews read.
+- Logo and favicon: replace `src/assets/images/amber-mosquito-mark.svg`. The picture shown when a link is shared contains the logo too; to update it, take a new 1200 × 630 screenshot of `tools/social-preview.html` and save it as `src/assets/images/social-preview.png`. With Google Chrome this can be done from the project folder; on Windows use Git Bash, which comes with Git:
+
+  ```
+  "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-extensions --hide-scrollbars --window-size=1200,630 --screenshot="$(pwd -W)/src/assets/images/social-preview.png" "file:///$(pwd -W)/tools/social-preview.html"
+  ```
+
+  On macOS and Linux, put the path of your Chrome at the start, use `$PWD` in place of `$(pwd -W)` and begin the last address with `file://` instead of `file:///`.
 
 ### Theme
 
@@ -119,12 +128,12 @@ The website is published in the dark theme. Set `theme` in `src/_data/site.js` t
 
 ### Add and update packages
 
-```
-npm install --save-dev <package>    # add a package
-npm outdated                        # list newer versions
-npm update                          # update within the allowed versions
-npm test                            # check the result
-```
+| Task | Command |
+|---|---|
+| Add a package (put its name in place of `<package>`) | `npm install --save-dev <package>` |
+| List newer versions | `npm outdated` |
+| Update within the allowed versions | `npm update` |
+| Check the result | `npm test` |
 
 Commit `package.json` and `package-lock.json` together.
 
