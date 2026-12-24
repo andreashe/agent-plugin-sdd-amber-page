@@ -5,11 +5,13 @@ Anything left out is listed below.
 
 ## Contents
 
+- `Architect.dc.html`
 - `Existing-project.dc.html`
 - `Integrations.dc.html`
 - `Main.dc.html`
 - `New-project.dc.html`
 - `Rebuild.dc.html`
+- `Review.dc.html`
 - `Skills.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
 - `ds/sdd-amber/tokens.json`

@@ -58,12 +58,15 @@ img.ondark{display:block}.onlight{display:none}.site.t-light .onlight{display:bl
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:900px){.flow{flex-direction:column}.arr{transform:rotate(90deg);height:24px}.cols>.arr{transform:none;height:auto}.down{transform:rotate(90deg)}}
 @media (max-width:600px){th,td{display:block}thead{display:none}td:first-child{border-bottom:0;padding-bottom:0}.subart{width:40%!important}}
+
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--navline);background:var(--navbg);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:1150px){.burger{display:flex}header nav.pill{display:none;flex-basis:100%;flex-direction:column;gap:0;padding:8px 22px}header nav.pill.open{display:flex}}
 </style>
 </helmet>
 <div class="site t-{{ theme }}">
 <header class="wrap nav" style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 8px">
 <a href="Main.dc.html" style="gap: 10px; font: 700 21px 'Space Grotesk', sans-serif"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1C15 1 2 16 2 23a13 12.5 0 0 0 26 0C28 16 15 1 15 1Z" fill="#f59a0b"></path><path d="M15 15l7 4v8l-7 4-7-4v-8zM8 19l7 4 7-4M15 23v8" fill="none" stroke="#1c1000" stroke-width="1.5" stroke-linejoin="round"></path></svg><span>sdd-amber</span></a>
-<nav aria-label="Main" class="pill"><a href="Main.dc.html">Home</a><a href="Skills.dc.html" aria-current="page">Skills</a><a href="New-project.dc.html">New project</a><a href="Rebuild.dc.html">Rebuild</a><a href="Existing-project.dc.html">Existing project</a><a href="Integrations.dc.html">Integrations</a><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a></nav>
+<button type="button" class="burger" onClick="{{ toggle_menu }}" aria-expanded="{{ menu_open }}" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><nav aria-label="Main" class="pill {{ menu_class }}"><a href="Main.dc.html">Home</a><a href="Skills.dc.html" aria-current="page">Skills</a><a href="New-project.dc.html">New project</a><a href="Rebuild.dc.html">Rebuild</a><a href="Existing-project.dc.html">Existing project</a><a href="Architect.dc.html">Architect</a><a href="Review.dc.html">Review</a><a href="Integrations.dc.html">Integrations</a><a href="https://github.com/andreashe/agent-plugin-sdd-amber" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 <main>
 <section class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 24px">
@@ -78,6 +81,10 @@ class Component extends DCLogic {
 state = { copied: '', failed: '', tab: 0 };
 
 renderVals() {
+const open = !!(this.state && this.state.menu);
+return Object.assign(this.pageVals(), { menu_class: open ? 'open' : '', menu_open: open ? 'true' : 'false', toggle_menu: () => this.setState({ menu: !open }) });
+}
+pageVals() {
 const out = { theme: this.props.theme ?? 'dark' };
 const texts = {};
 Object.keys(texts).forEach((k) => {
