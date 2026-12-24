@@ -2,7 +2,7 @@
 
 module.exports = {
   // Every absolute address of the website is built from this value.
-  url: 'https://andreashe.github.io/agent-plugin-sdd-amber-page/',
+  url: 'https://amber.tool.de/',
   name: 'SDD Amber',
   language: 'en',
   locale: 'en_US',

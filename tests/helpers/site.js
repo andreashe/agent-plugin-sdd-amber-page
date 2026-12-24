@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SITE_URL = 'https://andreashe.github.io/agent-plugin-sdd-amber-page/';
+const SITE_URL = 'https://amber.tool.de/';
 const BASE_PATH = '/agent-plugin-sdd-amber-page/';
 const REPO_URL = 'https://github.com/andreashe/agent-plugin-sdd-amber';
 
