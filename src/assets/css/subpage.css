@@ -19,6 +19,13 @@ td+td{color:var(--muted)}
 .card.result{border-color:#c46709;background:var(--tint)}
 .result p{font-size:20px;line-height:30px}
 .more{display:flex;flex-wrap:wrap;gap:16px}
+.more.centered{justify-content:center}
+
+/* Pointer to the Architect page */
+.card.meet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-color:#c46709;background:radial-gradient(120% 140% at 100% 0%,var(--tint),var(--surface) 65%)}
+.meet>div{flex:1 1 320px}
+.meet h3{margin-bottom:6px}
+.meet p{color:var(--muted)}
 
 /* Skills: the idea and the table */
 .flow>.node.spec-node{border:2px solid #f59a0b;background:var(--tint);flex-grow:1.4}

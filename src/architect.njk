@@ -1,0 +1,33 @@
+---
+layout: base.njk
+styles: [subpage, architect]
+title: "SDD Amber: Compare first, then decide"
+description: "For changes that are hard to undo, the sdd-amber architect compares variants, a separate judge scores them, and the best option is picked."
+keywords: "sdd-amber, architect, architecture decision, compare variants, judge, scoring"
+socialTitle: "Compare first. Then decide."
+socialDescription: "When things get complex, the architect steps in automatically, compares the options and picks the best solution."
+---
+{% from "macros.njk" import hero, installLinks %}
+{#- The score of one variant for one criterion, from 1 to 5. #}
+{%- macro dots(variant, score) -%}
+<span class="dots {{ variant | lower }}" role="img" aria-label="Variant {{ variant }}: {{ score }} of 5">
+{%- for point in range(1, 6) -%}
+<i{% if point <= score %} class="on"{% endif %}></i>
+{%- endfor -%}
+</span>
+{%- endmacro -%}
+{{ hero(page, "Architect", "Compare first. Then decide.", "When things get complex, the architect steps in automatically, compares the options and picks the best solution.") }}<section class="wrap" style="padding-top: 24px"><div class="vs"><div class="crow top"><div class="var"><strong>Variant A</strong></div><span class="scale" aria-hidden="true">VS</span><div class="var win"><strong>Variant B</strong><span>✓ best fit</span></div></div>
+{%- for criterion in [
+  { name: "Requirement coverage", a: 4, b: 5 },
+  { name: "Coupling", a: 2, b: 4 },
+  { name: "Cohesion", a: 3, b: 4 },
+  { name: "Complexity", a: 3, b: 4 },
+  { name: "Dependency structure", a: 2, b: 5 },
+  { name: "Change effort", a: 3, b: 4 },
+  { name: "Testability", a: 3, b: 4 },
+  { name: "Build effort", a: 5, b: 3 }
+] -%}
+<div class="crow">{{ dots("A", criterion.a) }}<span class="cname"><small>K{{ loop.index }}</small>{{ criterion.name }}</span>{{ dots("B", criterion.b) }}</div>
+{%- endfor -%}
+</div><p class="vs-note">Illustrative example with two variants, scored from 1 to 5. Up to three variants are possible.</p></section><section class="wrap sec"><h2 style="margin-bottom: 24px">A decision you can follow</h2><div class="g3"><div class="card reason"><h3>Only when it matters</h3><p>A new framework or storage, three or more areas touched, an incompatible data or contract change, and similar. If you prescribe the solution, there is no comparison.</p></div><div class="card reason"><h3>A fair judge</h3><p>Two passes, with the variants in swapped order. If the winners differ, a third pass follows. K5, K6 and K8 follow numbers measured by script.</p></div><div class="card reason"><h3>Clear results</h3><p>Variants within 0.25 points count as tied, and fixed rules decide. You can adjust weights and tie margin in <code>amber.json</code>.</p></div></div></section>
+{{- installLinks(page) }}

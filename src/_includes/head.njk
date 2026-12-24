@@ -30,6 +30,7 @@
 <script type="application/ld+json">
 {{ page | structuredData(site, pageTitle, pageDescription) | safe }}
 </script>
+<script src="{{ '/assets/js/menu.js' | relativeUrl(page.url) }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relativeUrl(page.url) }}">
 <link rel="stylesheet" href="{{ '/assets/css/base.css' | relativeUrl(page.url) }}">
 {%- for style in styles %}

@@ -70,14 +70,6 @@ test('[site-17] every page carries the Open Graph tags with site name "SDD Amber
   assertUnique(pages.map((p) => meta(p.document, 'og:description')), 'og:description');
 });
 
-test('[site-18] the whole Home introduction, word for word, is the Home social media description (Open Graph and X/Twitter)', () => {
-  const introduction = 'Build with current AI models. Rebuild with better ones tomorrow, on any tech stack, '
-    + 'without losing a single business requirement.';
-  const home = documentOf('index.html');
-  assert.equal(meta(home, 'og:description'), introduction, 'og:description');
-  assert.equal(meta(home, 'twitter:description'), introduction, 'twitter:description');
-});
-
 function assertNamesProduct(alt, where) {
   assert.ok(alt.includes('SDD Amber'), `${where}: "${alt}"`);
   assert.doesNotMatch(alt, /sdd-amber/i, `${where}: "${alt}"`);
@@ -175,19 +167,51 @@ test('[site-10] the structured data states no ratings, prices, authors or other 
   }
 });
 
-test('[site-11] sitemap.xml lists exactly the canonical URL of the six pages', () => {
+test('[site-21] sitemap.xml lists exactly the canonical URL of the eight pages and robots.txt allows all crawlers and names it', () => {
   const xml = readFile('sitemap.xml');
   assert.match(xml, /<urlset[^>]*sitemaps\.org\/schemas\/sitemap/);
   const locations = [...xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locations.length, 8, 'eight addresses');
   assert.deepEqual(locations.sort(), PAGES.map(canonicalOf).sort());
-});
 
-test('[site-11] robots.txt allows all crawlers and names the absolute sitemap URL', () => {
   const lines = readFile('robots.txt').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   assert.ok(lines.some((l) => /^user-agent:\s*\*$/i.test(l)), 'User-agent: *');
   assert.deepEqual(lines.filter((l) => /^disallow:\s*\S/i.test(l)), []);
   assert.ok(lines.some((l) => /^sitemap:/i.test(l) && l.split(/:\s*(.*)/)[1] === `${SITE_URL}sitemap.xml`), 'Sitemap line');
 });
+
+const NEW_PAGE_METADATA = {
+  '/architect/': {
+    title: 'SDD Amber: Compare first, then decide',
+    description: 'For changes that are hard to undo, the sdd-amber architect compares variants, a separate judge '
+      + 'scores them, and the best option is picked.',
+    keywords: 'sdd-amber, architect, architecture decision, compare variants, judge, scoring',
+    socialTitle: 'Compare first. Then decide.',
+    socialDescription: 'When things get complex, the architect steps in automatically, compares the options and '
+      + 'picks the best solution.',
+  },
+  '/review/': {
+    title: 'SDD Amber: Build, review, repeat',
+    description: 'After the build, a fresh sdd-amber reviewer checks the code. If something is not right, it goes '
+      + 'back to build, for two rounds by default.',
+    keywords: 'sdd-amber, review, code review, fresh reviewer, review loop, implement',
+    socialTitle: 'Build. Review. Repeat.',
+    socialDescription: 'After the build comes a review. If something is not right, it goes back to build.',
+  },
+};
+
+for (const [address, expected] of Object.entries(NEW_PAGE_METADATA)) {
+  test(`[site-22] ${address} has its title, description, keywords and social media texts`, () => {
+    const document = documentOf(PAGES.find((p) => p.address === address).file);
+    assert.equal(document.title, expected.title);
+    assert.equal(meta(document, 'description'), expected.description);
+    assert.equal(meta(document, 'keywords'), expected.keywords);
+    for (const prefix of ['og', 'twitter']) {
+      assert.equal(meta(document, `${prefix}:title`), expected.socialTitle, `${prefix}:title`);
+      assert.equal(meta(document, `${prefix}:description`), expected.socialDescription, `${prefix}:description`);
+    }
+  });
+}
 
 test('[site-F3] each page has all required metadata and the site has sitemap.xml and robots.txt', () => {
   const { files } = build();

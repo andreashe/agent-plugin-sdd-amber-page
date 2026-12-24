@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-24
+
+### Changed
+
+- The text under "Hands-off building" on the Home page now says "Clarify requests up front. Features then build autonomously, with full audit trails and changelogs."; all other content stays as it was (site-27, copy-5, copy-F7, copy-F8; replaces site-19, copy-4, copy-F5).
+
+## [0.4.0] - 2026-12-24
+
+### Added
+
+#### Architect and Review pages, new blocks, Install label and burger menu
+
+- Two new pages, Architect and Review, with their own menu entries, metadata and sitemap entries (site-19, site-20, site-21, site-22, site-F4; replaces site-11, site-15, site-18).
+- Two new items in the Home block "Code changes. Intent stays.": "Big decisions, compared" and "A fresh pair of eyes" (site-23, site-F5).
+- A block pointing to the architect on New project, Rebuild and Existing project (site-24, site-F6).
+- A burger menu at widths up to 1150 px, run by a small script; without JavaScript the full menu stays visible (site-26, site-F8, tech-12; replaces tech-5).
+
+### Changed
+
+- Buttons that lead to the installation section are labelled "Install" (site-25, site-F7).
+- All eight pages follow the extended design at its break points of 1150, 900, 700 and 600 px (design-9; replaces design-6).
+- The documented steps that can be run locally on Windows were tried on a fresh copy; cloning, installing Git and Node.js, macOS, Linux, the GitHub settings and the deployment were not (docs-2).
+
 ## [0.3.0] - 2026-12-24
 
 ### Changed

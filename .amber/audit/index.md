@@ -6,7 +6,9 @@
 
 | Event | Feature | Date | Status | Requirements | Rules |
 |---|---|---|---|---|---|
-| E00001 | Project website as a static Eleventy site | 2026-12-23 | partial | 21 of 33 done | 68 |
+| E00001 | Project website as a static Eleventy site | 2026-12-23 | partial | 19 of 33 done | 68 |
+| E00004 | Architect and Review pages, new blocks, Install label and burger menu | 2026-12-24 | done | 12 of 12 done | 14 |
+| E00005 | Fixed requirements for the Architect and Review pages and the burger menu | 2026-12-24 | done | 5 of 5 done | 5 |
 
 ## Architecture decisions
 

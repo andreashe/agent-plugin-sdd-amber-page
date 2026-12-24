@@ -15,7 +15,7 @@ socialDescription: "Build with current AI models. Rebuild with better ones tomor
 <div class="kicker">Spec-driven development</div>
 <h1>Keep your intent <span class="hl">future-proof.</span></h1>
 <p>Build with current AI models. Rebuild with better ones tomorrow, on any tech stack, without losing a single business requirement.</p>
-<div class="actions"><a class="btn pri" href="{{ '/#install' | relativeUrl(page.url) }}">Install in two commands</a><a class="btn" href="{{ '/new-project/' | relativeUrl(page.url) }}">See how it works</a></div>
+<div class="actions"><a class="btn pri" href="{{ '/#install' | relativeUrl(page.url) }}">Install</a><a class="btn" href="{{ '/new-project/' | relativeUrl(page.url) }}">See how it works</a></div>
 </div></div>
 </section>
 
@@ -30,10 +30,12 @@ socialDescription: "Build with current AI models. Rebuild with better ones tomor
   { title: "Your intent outlives your code", text: "What you want, and why, stays in plain language." },
   { title: "Works on the project you already have", text: "Recovers rules and their background from code, comments and history." },
   { title: "Proven by tests", text: "Every rule has a behavior test. Done means the tests pass." },
-  { title: "Hands-off building", text: "Questions are settled up front. Then features build from start to finish." },
-  { title: "No documentation chore", text: "The spec stays current while you work." }
+  { title: "Hands-off building", text: "Clarify requests up front. Features then build autonomously, with full audit trails and changelogs." },
+  { title: "No documentation chore", text: "The spec stays current while you work." },
+  { title: "Big decisions, compared", text: "Before a change that is hard to undo, variants are scored by a separate judge.", link: { url: "/architect/", label: "Architect" } },
+  { title: "A fresh pair of eyes", text: "A new reviewer checks the code after the build. High and medium findings go back for a fix.", link: { url: "/review/", label: "Review" } }
 ] -%}
-<li><span class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div></li>
+<li><span class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3>{{ item.title }}</h3><p>{{ item.text }}{% if item.link %} <a href="{{ item.link.url | relativeUrl(page.url) }}">{{ item.link.label }} →</a>{% endif %}</p></div></li>
 {%- endfor -%}
 </ul></section>
 

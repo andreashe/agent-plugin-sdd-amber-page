@@ -7,7 +7,7 @@ keywords: "sdd-amber, new project, write wishes, init, resolve, implement, teste
 socialTitle: "Write wishes. Get software."
 socialDescription: "Six steps and the commands to take a new project from written wishes to tested software with sdd-amber."
 ---
-{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{% from "macros.njk" import hero, steps, copyButton, architectBlock, moreLinks %}
 {{ hero(page, "New project", "Write wishes. Get software.", "Collect what you want, answer the open questions once, and let it build.") }}<section class="wrap block"><h2>Six steps</h2>{{ steps([
   { name: "init", text: "Creates the spec and proposes areas." },
   { name: "presets", text: "Adds standard practices such as documentation and linting." },
@@ -20,6 +20,7 @@ socialDescription: "Six steps and the commands to take a new project from writte
 <span class="com"># build features by asking Claude normally; write bigger wishes into .amber/inbox/requests.md</span>
 /sdd-amber:resolve
 /sdd-amber:implement</pre></div><div class="result-wrap"><div class="card result"><div class="eyebrow">What you get</div><p>Tested software, a version, a changelog and a spec that explains it all.</p></div></div></section>
+{{ architectBlock(page, "A big decision during implementation?", "For changes that are hard to undo, the architect compares variants first.") }}
 {{- moreLinks(page, [
   { url: "/skills/", label: "Skills" },
   { url: "/existing-project/", label: "Existing project" },

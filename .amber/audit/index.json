@@ -470,7 +470,7 @@
             "design-F5",
             "design-6"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00002.R1"
         },
         {
@@ -611,7 +611,7 @@
             "copy-4",
             "copy-F5"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00003.R3"
         }
       ],
@@ -738,7 +738,7 @@
         },
         {
           "id": "site-11",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -954,7 +954,7 @@
         },
         {
           "id": "tech-5",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.1.0",
           "verify": "review",
           "spec": ".amber/layers/tech/spec.md",
@@ -1159,8 +1159,8 @@
         },
         {
           "id": "docs-2",
-          "status": "planned",
-          "since": "—",
+          "status": "implemented",
+          "since": "0.4.0",
           "verify": "review",
           "spec": ".amber/layers/docs/spec.md",
           "anchor": "docs-2",
@@ -1207,7 +1207,7 @@
         },
         {
           "id": "site-15",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.2.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -1243,7 +1243,7 @@
         },
         {
           "id": "design-6",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.2.0",
           "verify": "review",
           "spec": ".amber/layers/design/spec.md",
@@ -1390,7 +1390,7 @@
         },
         {
           "id": "site-18",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.3.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
@@ -1402,7 +1402,7 @@
         },
         {
           "id": "copy-4",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.3.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -1414,7 +1414,7 @@
         },
         {
           "id": "copy-F5",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.3.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -1439,11 +1439,11 @@
         }
       ],
       "counts": {
-        "implemented": 51,
+        "implemented": 45,
         "shortcut": 0,
-        "planned": 2,
-        "removed": 15,
-        "reviewOnly": 36
+        "planned": 1,
+        "removed": 22,
+        "reviewOnly": 32
       },
       "decisions": [
         "D00001",
@@ -1454,6 +1454,613 @@
         "D00010"
       ],
       "releasedIn": null
+    },
+    {
+      "event": "E00004",
+      "title": "Architect and Review pages, new blocks, Install label and burger menu",
+      "date": "2026-12-24",
+      "source": "inbox:archive/2026-12-24/request-2026-12-24-2.md",
+      "path": ".amber/audit/E00004-feature-architect-and-review-pages-new-blocks.md",
+      "summary": "The website follows the extended design with two more pages and menu entries, added Home items and architect pointers, a shorter install label and a compact menu on narrow screens.",
+      "businessReason": {
+        "text": "",
+        "basis": "not stated"
+      },
+      "sources": [
+        {
+          "path": ".amber/inbox/archive/2026-12-24/request-2026-12-24-2.md"
+        },
+        {
+          "path": ".amber/inbox/archive/2026-12-24/request-2026-12-24-3.md"
+        }
+      ],
+      "status": "done",
+      "changes": [
+        "E00006"
+      ],
+      "requirements": [
+        {
+          "id": "E00004.R1",
+          "text": "An Architect page is published at /architect/ following its design template.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              8,
+              10,
+              11
+            ]
+          },
+          "rules": [
+            "site-19",
+            "site-22"
+          ],
+          "status": "done",
+          "anchor": "E00004.R1"
+        },
+        {
+          "id": "E00004.R2",
+          "text": "A Review page is published at /review/ following its design template.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              8,
+              10,
+              12
+            ]
+          },
+          "rules": [
+            "site-19",
+            "site-22"
+          ],
+          "status": "done",
+          "anchor": "E00004.R2"
+        },
+        {
+          "id": "E00004.R3",
+          "text": "The shared menu and sitemap include both new pages.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              14
+            ]
+          },
+          "rules": [
+            "site-20",
+            "site-21"
+          ],
+          "status": "done",
+          "anchor": "E00004.R3"
+        },
+        {
+          "id": "E00004.R4",
+          "text": "The Home checklist gains two entries on architecture comparison and on review, worded as in the design.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              18,
+              19,
+              20,
+              21,
+              23
+            ]
+          },
+          "rules": [
+            "site-23"
+          ],
+          "status": "done",
+          "anchor": "E00004.R4"
+        },
+        {
+          "id": "E00004.R5",
+          "text": "New project, Rebuild and Existing project each show their design block pointing to the architect.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              26,
+              27,
+              28
+            ]
+          },
+          "rules": [
+            "site-24"
+          ],
+          "status": "done",
+          "anchor": "E00004.R5"
+        },
+        {
+          "id": "E00004.R6",
+          "text": "Every button leading to installation is labelled \"Install\".",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              33
+            ]
+          },
+          "rules": [
+            "site-25"
+          ],
+          "status": "done",
+          "anchor": "E00004.R6"
+        },
+        {
+          "id": "E00004.R7",
+          "text": "Narrow screens get a collapsible menu behind a three-line button.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              35
+            ]
+          },
+          "rules": [
+            "site-26"
+          ],
+          "status": "done",
+          "anchor": "E00004.R7"
+        },
+        {
+          "id": "E00004.R8",
+          "text": "Appearance of the new and changed parts matches the design at all its break points.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              8,
+              33,
+              35
+            ]
+          },
+          "rules": [
+            "design-9"
+          ],
+          "status": "done",
+          "anchor": "E00004.R8"
+        },
+        {
+          "id": "E00004.R9",
+          "text": "The menu button is driven by a small hand-written script.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              35
+            ]
+          },
+          "rules": [
+            "tech-12"
+          ],
+          "status": "done",
+          "anchor": "E00004.R9"
+        },
+        {
+          "id": "E00006.R1",
+          "text": "On the Home page, the description under the item about unattended building shows the new wording held in copy-F8 instead of the design's wording.",
+          "reason": "not stated",
+          "from": {
+            "source": 1,
+            "lines": [
+              8,
+              9,
+              10
+            ]
+          },
+          "rules": [
+            "copy-F8"
+          ],
+          "status": "done",
+          "anchor": "E00006.R1"
+        },
+        {
+          "id": "E00006.R2",
+          "text": "Home matches its design page apart from the product name, the introduction and this one item text.",
+          "reason": "The design remains the source of all other content.",
+          "from": {
+            "source": 1,
+            "lines": [
+              8
+            ]
+          },
+          "rules": [
+            "site-27"
+          ],
+          "status": "done",
+          "anchor": "E00006.R2"
+        },
+        {
+          "id": "E00006.R3",
+          "text": "The editorial rule for adopted wording permits this item text as a further exception, and the rest of the content stays untouched.",
+          "reason": "not stated",
+          "from": {
+            "source": 1,
+            "lines": [
+              8
+            ]
+          },
+          "rules": [
+            "copy-5",
+            "copy-F7"
+          ],
+          "status": "done",
+          "anchor": "E00006.R3"
+        }
+      ],
+      "rules": [
+        {
+          "id": "site-19",
+          "status": "removed",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-19",
+          "requirements": [
+            "E00004.R1",
+            "E00004.R2"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-20",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-20",
+          "requirements": [
+            "E00004.R3"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-21",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-21",
+          "requirements": [
+            "E00004.R3"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-22",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-22",
+          "requirements": [
+            "E00004.R1",
+            "E00004.R2"
+          ],
+          "rationale": "The new pages need the same search and sharing data as the others, worded from what the pages themselves say."
+        },
+        {
+          "id": "site-23",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-23",
+          "requirements": [
+            "E00004.R4"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-24",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-24",
+          "requirements": [
+            "E00004.R5"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-25",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-25",
+          "requirements": [
+            "E00004.R6"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-26",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-26",
+          "requirements": [
+            "E00004.R7"
+          ],
+          "rationale": "The longer menu needs a compact form on narrow screens."
+        },
+        {
+          "id": "design-9",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "review",
+          "spec": ".amber/layers/design/spec.md",
+          "anchor": "design-9",
+          "requirements": [
+            "E00004.R8"
+          ],
+          "rationale": "The extended design stays the reference for appearance, including the new pages and the narrow-screen menu."
+        },
+        {
+          "id": "tech-12",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "review",
+          "spec": ".amber/layers/tech/spec.md",
+          "anchor": "tech-12",
+          "requirements": [
+            "E00004.R9"
+          ],
+          "rationale": "The menu button needs a little script; keeping it small and hand-written preserves a readable code base."
+        },
+        {
+          "id": "site-27",
+          "status": "implemented",
+          "since": "0.5.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-27",
+          "requirements": [
+            "E00006.R2"
+          ],
+          "rationale": "The design remains the source of the page content and is departed from only for the product name and where the user asked for new wording; no motive was given for the new text on unattended building."
+        },
+        {
+          "id": "copy-5",
+          "status": "implemented",
+          "since": "0.5.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-5",
+          "requirements": [
+            "E00006.R3"
+          ],
+          "rationale": "The user wants the Home item about unattended building worded anew and gave no motive; all other settled content stays."
+        },
+        {
+          "id": "copy-F7",
+          "status": "implemented",
+          "since": "0.5.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F7",
+          "requirements": [
+            "E00006.R3"
+          ],
+          "rationale": "The user wants the Home item about unattended building worded anew and gave no motive; all other settled content stays."
+        },
+        {
+          "id": "copy-F8",
+          "status": "implemented",
+          "since": "0.5.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F8",
+          "requirements": [
+            "E00006.R1"
+          ],
+          "rationale": "The user wants the Home item about unattended building worded anew and gave no motive; all other settled content stays."
+        }
+      ],
+      "counts": {
+        "implemented": 13,
+        "shortcut": 0,
+        "planned": 0,
+        "removed": 1,
+        "reviewOnly": 5
+      },
+      "decisions": [
+        "D00013",
+        "D00014",
+        "D00016",
+        "D00017"
+      ],
+      "releasedIn": "0.5.0"
+    },
+    {
+      "event": "E00005",
+      "title": "Fixed requirements for the Architect and Review pages and the burger menu",
+      "date": "2026-12-24",
+      "source": "inbox:archive/2026-12-24/request-2026-12-24-2.md",
+      "path": ".amber/audit/E00005-feature-fixed-requirements-for-the-architect.md",
+      "summary": "Records the fixed requirements behind the two new pages, the added Home entries, the architect blocks, the short install label and the compact menu; E00004 holds the detailed rules of the same request.",
+      "businessReason": {
+        "text": "",
+        "basis": "not stated"
+      },
+      "sources": [
+        {
+          "path": ".amber/inbox/archive/2026-12-24/request-2026-12-24-2.md"
+        }
+      ],
+      "status": "done",
+      "changes": [],
+      "requirements": [
+        {
+          "id": "E00005.R1",
+          "text": "Architect and Review become pages of their own, each reachable from the menu, with the design as template.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              8,
+              10,
+              11,
+              12,
+              14
+            ]
+          },
+          "rules": [
+            "site-F4"
+          ],
+          "status": "done",
+          "anchor": "E00005.R1"
+        },
+        {
+          "id": "E00005.R2",
+          "text": "The Home checklist is extended by the design's entries on compared decisions and on independent review.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              18,
+              19,
+              20,
+              21,
+              23
+            ]
+          },
+          "rules": [
+            "site-F5"
+          ],
+          "status": "done",
+          "anchor": "E00005.R2"
+        },
+        {
+          "id": "E00005.R3",
+          "text": "The three project guide pages (New project, Rebuild, Existing project) carry the architect block of their design page.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              26,
+              27,
+              28
+            ]
+          },
+          "rules": [
+            "site-F6"
+          ],
+          "status": "done",
+          "anchor": "E00005.R3"
+        },
+        {
+          "id": "E00005.R4",
+          "text": "Installation buttons use the short label of the design on every page.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              33
+            ]
+          },
+          "rules": [
+            "site-F7"
+          ],
+          "status": "done",
+          "anchor": "E00005.R4"
+        },
+        {
+          "id": "E00005.R5",
+          "text": "The menu collapses behind a button on narrow screens.",
+          "reason": null,
+          "from": {
+            "source": 0,
+            "lines": [
+              35
+            ]
+          },
+          "rules": [
+            "site-F8"
+          ],
+          "status": "done",
+          "anchor": "E00005.R5"
+        }
+      ],
+      "rules": [
+        {
+          "id": "site-F4",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F4",
+          "requirements": [
+            "E00005.R1"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-F5",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F5",
+          "requirements": [
+            "E00005.R2"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-F6",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F6",
+          "requirements": [
+            "E00005.R3"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-F7",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F7",
+          "requirements": [
+            "E00005.R4"
+          ],
+          "rationale": "The design was extended with pages on architecture comparison and review, with pointers to them and a shorter install label; the website follows it. No further motive was given."
+        },
+        {
+          "id": "site-F8",
+          "status": "implemented",
+          "since": "0.4.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-F8",
+          "requirements": [
+            "E00005.R5"
+          ],
+          "rationale": "The longer menu needs a compact form on narrow screens."
+        }
+      ],
+      "counts": {
+        "implemented": 5,
+        "shortcut": 0,
+        "planned": 0,
+        "removed": 0,
+        "reviewOnly": 0
+      },
+      "decisions": [
+        "D00013",
+        "D00014"
+      ],
+      "releasedIn": "0.4.0"
     }
   ],
   "architecture": [],
@@ -1461,8 +2068,8 @@
   "rebuilds": [],
   "rulesWithoutOrigin": [],
   "summary": {
-    "features": 1,
-    "done": 0,
+    "features": 3,
+    "done": 2,
     "partial": 1,
     "planned": 0,
     "dropped": 0,

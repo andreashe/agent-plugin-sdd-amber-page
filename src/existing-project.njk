@@ -7,7 +7,7 @@ keywords: "sdd-amber, existing project, extract rules, background, resolve, spec
 socialTitle: "Find out why your code does that."
 socialDescription: "Recover the rules and their background from the project you already have with sdd-amber."
 ---
-{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{% from "macros.njk" import hero, steps, copyButton, architectBlock, moreLinks %}
 {{ hero(page, "Existing project", "Find out why your code does that.", "Recover the rules and their background from the project you already have.") }}<section class="wrap block"><h2>Five steps</h2>{{ steps([
   { name: "init", text: "Creates the spec and proposes areas." },
   { name: "presets", text: "Adds standard practices such as documentation." },
@@ -18,6 +18,7 @@ socialDescription: "Recover the rules and their background from the project you 
 /sdd-amber:presets docs-split
 /sdd-amber:extract
 /sdd-amber:resolve</pre></div><div class="result-wrap"><div class="card result"><div class="eyebrow">What you get</div><p>A spec of the software you already have. <code>resolve</code> decides the findings by itself, without questions.</p></div></div></section>
+{{ architectBlock(page, "A big change during implementation?", "For changes that are hard to undo, the architect compares variants first.") }}
 {{- moreLinks(page, [
   { url: "/skills/", label: "Skills" },
   { url: "/new-project/", label: "New project" },

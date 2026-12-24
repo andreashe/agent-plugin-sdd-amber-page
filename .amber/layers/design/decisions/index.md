@@ -4,3 +4,4 @@
 
 | ID | Title | Status | Version |
 |---|---|---|---|
+| D00015 | Best-practice assumptions made while building site (2026-12-24) | accepted | 0.4.0 |

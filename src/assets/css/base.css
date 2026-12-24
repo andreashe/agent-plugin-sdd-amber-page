@@ -43,6 +43,10 @@ img.ondark{display:block}.onlight{display:none}.site.t-light .onlight{display:bl
 /* Header and footer */
 .site-header{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:8px}
 .nav a.brand{gap:10px;font:700 21px 'Space Grotesk',sans-serif}
+
+/* Menu button: only with JavaScript (class "js", set by menu.js) and on narrow screens. */
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--navline);background:var(--navbg);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:1150px){.js .burger{display:flex}.js .site-header nav.pill{display:none;flex-basis:100%;flex-direction:column;gap:0;padding:8px 22px}.js .site-header nav.pill.open{display:flex}}
 .site-footer{margin-top:96px;border-top:1px solid var(--line)}
 .site-footer .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-top:24px;padding-bottom:24px;color:var(--muted)}
 

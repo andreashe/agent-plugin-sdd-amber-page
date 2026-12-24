@@ -34,3 +34,13 @@
 {%- endfor -%}
 <a class="btn pri" href="{{ '/' | relativeUrl(page.url) }}">Back to Home</a></section>
 {%- endmacro %}
+
+{# Pointer to the Architect page, above the closing links. #}
+{% macro architectBlock(page, heading, sentence) -%}
+<section class="wrap block"><div class="card meet"><div><h3>{{ heading }}</h3><p>{{ sentence }}</p></div><a class="btn" href="{{ '/architect/' | relativeUrl(page.url) }}">Meet the architect →</a></div></section>
+{%- endmacro %}
+
+{# Closing buttons of the pages that lead to the installation. #}
+{% macro installLinks(page) -%}
+<section class="wrap sec more centered"><a class="btn pri" href="{{ '/#install' | relativeUrl(page.url) }}">Install</a><a class="btn" href="{{ '/skills/' | relativeUrl(page.url) }}">See the skills →</a></section>
+{%- endmacro %}

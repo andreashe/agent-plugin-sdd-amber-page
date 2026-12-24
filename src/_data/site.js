@@ -15,6 +15,8 @@ module.exports = {
     { label: 'New project', url: '/new-project/' },
     { label: 'Rebuild', url: '/rebuild/' },
     { label: 'Existing project', url: '/existing-project/' },
+    { label: 'Architect', url: '/architect/' },
+    { label: 'Review', url: '/review/' },
     { label: 'Integrations', url: '/integrations/' },
   ],
   socialImage: {

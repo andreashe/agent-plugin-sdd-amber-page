@@ -12,3 +12,7 @@
 | D00009 | Updated wording of the Home introduction about AI models | accepted | 0.3.0 |
 | D00010 | Best-practice assumptions for the Home introduction wording | accepted | 0.3.0 |
 | D00011 | Best-practice assumptions made while building site (2026-12-24) | accepted | 0.3.0 |
+| D00013 | Architect and Review pages, new blocks, plain Install button and collapsible menu | accepted | 0.4.0 |
+| D00014 | Best-practice assumptions for the new pages, blocks and menu button | accepted | 0.4.0 |
+| D00016 | New text for the Hands-off building item on Home | accepted | 0.5.0 |
+| D00017 | Best-practice assumptions for the Hands-off building text | accepted | 0.5.0 |

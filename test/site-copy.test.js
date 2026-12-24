@@ -3,8 +3,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  PAGES, parse, readFile, documentOf, textOf, designCommands, resolveRef,
+  PAGES, documentOf, textOf, designCommands,
 } = require('../tests/helpers/site.js');
+const { openPage } = require('../tests/helpers/browser.js');
 
 const WITH_COMMANDS = ['/', '/new-project/', '/rebuild/', '/existing-project/'];
 const page = (address) => PAGES.find((p) => p.address === address);
@@ -13,22 +14,9 @@ const label = (button) => button.textContent.trim();
 
 /** Loads a built page, runs its scripts and gives it the passed clipboard (undefined = none). */
 async function open(address, clipboard) {
-  const { file } = page(address);
-  const { window } = parse(readFile(file), {
-    runScripts: 'outside-only',
-    url: `http://localhost:8080${address}`,
-  });
-  Object.defineProperty(window.navigator, 'clipboard', { value: clipboard, configurable: true });
-  Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true });
-  const loaded = new Promise((resolve) => window.addEventListener('load', resolve));
-  for (const script of window.document.querySelectorAll('script')) {
-    const type = (script.getAttribute('type') || '').toLowerCase();
-    if (type && !['module', 'text/javascript'].includes(type)) continue;
-    const src = script.getAttribute('src');
-    window.eval(src ? readFile(resolveRef(file, src).target) : script.textContent);
-  }
-  await loaded;
-  const buttons = [...window.document.querySelectorAll('button')];
+  const { window } = await openPage(page(address), { clipboard });
+  // The buttons of the command blocks; the menu button of the header is not one of them.
+  const buttons = [...window.document.querySelectorAll('main button')];
   return { window, buttons };
 }
 

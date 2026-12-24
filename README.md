@@ -77,10 +77,10 @@ The finished website is written to `dist/`. That folder is created anew on every
 
 | Path | Content |
 |---|---|
-| `src/*.njk` | One file per page |
+| `src/*.njk` | One file per page; `sitemap.njk` and `robots.njk` produce `sitemap.xml` and `robots.txt` |
 | `src/_includes/` | Shared parts: layout (`base.njk`), metadata (`head.njk`), header, footer, repeated blocks (`macros.njk`) |
 | `src/_data/site.js` | Product name, site address, menu entries, theme, preview picture |
-| `src/assets/` | Stylesheets, fonts, images and the script of the copy buttons |
+| `src/assets/` | Stylesheets, fonts, images and two scripts: the copy buttons (`js/copy-buttons.js`) and the menu button (`js/menu.js`) |
 | `src/assets/images/amber-mosquito-mark.svg` | The logo mark, shown in the header and used as the favicon (the small picture in the browser tab) |
 | `.design/` | The original design, kept for comparison. The build does not read it. |
 | `tools/social-preview.html` | Source of the picture shown when a link is shared |
@@ -103,15 +103,17 @@ The finished website is written to `dist/`. That folder is created anew on every
    ```
 
 3. Write the content of the page in HTML below the block. Title and description must differ from those of the other pages, and the title may have at most 60 characters. In `title` and `socialTitle` the product is called "SDD Amber"; descriptions, keywords and the text of the page call it `sdd-amber`.
-4. Add the page to the menu in `src/_data/site.js`.
-5. Write links to other pages and files as `{{ '/skills/' | relativeUrl(page.url) }}`, so that they work in every folder.
+4. If the page needs styles of its own, put them in `src/assets/css/my-page.css` and change the `styles` line to `styles: [subpage, my-page]`.
+5. Add the page to the menu: a line such as `{ label: 'My page', url: '/my-page/' },` in `menu` in `src/_data/site.js`.
+6. Write links to other pages and files as `{{ '/skills/' | relativeUrl(page.url) }}`, so that they work in every folder.
 
-The sitemap lists the new page by itself. The tests in `test/` expect exactly the six pages of the design, so they have to be updated together with such a change. Until then `npm test` fails, and the deployment publishes nothing.
+The sitemap lists the new page by itself. The tests expect exactly the eight pages of the design and compare them with it. They are in `test/`, and their list of pages is in `tests/helpers/site.js`; both have to be updated together with such a change. Until then `npm test` fails, and the deployment publishes nothing.
 
 ### Edit menu, header and footer
 
 - Menu entries and their order: `menu` in `src/_data/site.js`. The entry of the current page is marked automatically.
-- Header and the GitHub menu entry: `src/_includes/header.njk`.
+- Header, the GitHub menu entry and the menu button: `src/_includes/header.njk`.
+- Menu on narrow screens: up to a window width of 1150 px the entries are behind the menu button. `src/assets/js/menu.js` opens and closes them; without JavaScript all entries stay visible. The width is set in `src/assets/css/base.css` (`max-width:1150px`); check it in the preview after adding or renaming menu entries.
 - Footer: `src/_includes/footer.njk`.
 - Name beside the logo: `name` in `src/_data/site.js`. The same value is the site name that search engines and link previews read.
 - Logo and favicon: replace `src/assets/images/amber-mosquito-mark.svg`. The picture shown when a link is shared contains the logo too; to update it, take a new 1200 × 630 screenshot of `tools/social-preview.html` and save it as `src/assets/images/social-preview.png`. With Google Chrome this can be done from the project folder; on Windows use Git Bash, which comes with Git:

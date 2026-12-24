@@ -7,7 +7,7 @@ keywords: "sdd-amber, rebuild, rebuild-export, rebuild-import, new model, new st
 socialTitle: "New model. New stack. Same business."
 socialDescription: "The same behavior on new code, built from the spec and behavior tests instead of the old code."
 ---
-{% from "macros.njk" import hero, steps, copyButton, moreLinks %}
+{% from "macros.njk" import hero, steps, copyButton, architectBlock, moreLinks %}
 {{ hero(page, "Rebuild", "New model. New stack. Same business.", "The same behavior on new code, built from the spec instead of the old code.") }}<section class="wrap block"><h2>Five steps</h2>{{ steps([
   { name: "Export", text: "<code>rebuild-export</code> collects everything a rebuild needs." },
   { name: "Init", text: "Create the spec in a new, empty project." },
@@ -20,6 +20,7 @@ socialDescription: "The same behavior on new code, built from the spec and behav
 <span class="com"># copy &lt;old project&gt;/.amber/rebuild/export/ into .amber/rebuild/import/</span>
 /sdd-amber:rebuild-import
 /sdd-amber:rebuild</pre></div></div></div><p style="margin: 24px 0"><code>rebuild-import</code> asks once what should change. Answer for example “everything as it was” or “1 Node.js”.</p><div class="card result"><div class="eyebrow">What you get</div><p>The same behavior on new code, built from the spec and behavior tests instead of the old code.</p></div></section>
+{{ architectBlock(page, "Deciding the technology again?", "In a rebuild, the architect compares variants before one is chosen.") }}
 {{- moreLinks(page, [
   { url: "/skills/", label: "Skills" },
   { url: "/new-project/", label: "New project" },

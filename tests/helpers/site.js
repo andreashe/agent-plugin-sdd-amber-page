@@ -22,6 +22,8 @@ const PAGES = [
   { address: '/new-project/', file: 'new-project/index.html', design: 'New-project', menu: 'New project' },
   { address: '/rebuild/', file: 'rebuild/index.html', design: 'Rebuild', menu: 'Rebuild' },
   { address: '/existing-project/', file: 'existing-project/index.html', design: 'Existing-project', menu: 'Existing project' },
+  { address: '/architect/', file: 'architect/index.html', design: 'Architect', menu: 'Architect' },
+  { address: '/review/', file: 'review/index.html', design: 'Review', menu: 'Review' },
   { address: '/integrations/', file: 'integrations/index.html', design: 'Integrations', menu: 'Integrations' },
 ];
 
