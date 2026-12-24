@@ -6,3 +6,4 @@
 |---|---|---|---|
 | D00004 | Open review findings after implement run implement-2026-12-23T17-01-21 | shortcut | 0.1.0 |
 | D00008 | Open review findings after implement run implement-2026-12-23T18-02-20 | shortcut | 0.2.0 |
+| D00012 | Open review findings after implement run implement-2026-12-24T02-46-03 | shortcut | 0.3.0 |

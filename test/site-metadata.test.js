@@ -70,6 +70,14 @@ test('[site-17] every page carries the Open Graph tags with site name "SDD Amber
   assertUnique(pages.map((p) => meta(p.document, 'og:description')), 'og:description');
 });
 
+test('[site-18] the whole Home introduction, word for word, is the Home social media description (Open Graph and X/Twitter)', () => {
+  const introduction = 'Build with current AI models. Rebuild with better ones tomorrow, on any tech stack, '
+    + 'without losing a single business requirement.';
+  const home = documentOf('index.html');
+  assert.equal(meta(home, 'og:description'), introduction, 'og:description');
+  assert.equal(meta(home, 'twitter:description'), introduction, 'twitter:description');
+});
+
 function assertNamesProduct(alt, where) {
   assert.ok(alt.includes('SDD Amber'), `${where}: "${alt}"`);
   assert.doesNotMatch(alt, /sdd-amber/i, `${where}: "${alt}"`);

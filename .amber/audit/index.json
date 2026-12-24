@@ -20,11 +20,15 @@
         },
         {
           "path": ".amber/inbox/archive/2026-12-23/request-2026-12-23-2.md"
+        },
+        {
+          "path": ".amber/inbox/archive/2026-12-24/request-2026-12-24-1.md"
         }
       ],
       "status": "partial",
       "changes": [
-        "E00002"
+        "E00002",
+        "E00003"
       ],
       "requirements": [
         {
@@ -79,7 +83,7 @@
             "tech-2",
             "tech-F3"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R3"
         },
         {
@@ -112,7 +116,7 @@
             "copy-F1",
             "copy-F2"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R5"
         },
         {
@@ -130,7 +134,7 @@
             "design-2",
             "design-F1"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R6"
         },
         {
@@ -147,7 +151,7 @@
           "rules": [
             "site-1"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R7"
         },
         {
@@ -182,7 +186,7 @@
             "site-2",
             "site-3"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R9"
         },
         {
@@ -318,7 +322,7 @@
             "site-13",
             "design-5"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R17"
         },
         {
@@ -337,7 +341,7 @@
             "design-4",
             "design-F3"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R18"
         },
         {
@@ -433,7 +437,7 @@
             "tech-8",
             "tech-F2"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00001.R23"
         },
         {
@@ -505,7 +509,7 @@
             "copy-F3",
             "copy-F4"
           ],
-          "status": "done",
+          "status": "partial",
           "anchor": "E00002.R3"
         },
         {
@@ -558,6 +562,57 @@
           ],
           "status": "done",
           "anchor": "E00002.R6"
+        },
+        {
+          "id": "E00003.R1",
+          "text": "The opening statement of the Home introduction is reworded to \"Build with current AI models.\"",
+          "reason": "not stated",
+          "from": {
+            "source": 2,
+            "lines": [
+              8
+            ]
+          },
+          "rules": [
+            "copy-F6"
+          ],
+          "status": "planned",
+          "anchor": "E00003.R1"
+        },
+        {
+          "id": "E00003.R2",
+          "text": "The statement that follows it now starts with \"Rebuild with better ones tomorrow\" and keeps the remainder of its sentence.",
+          "reason": "not stated",
+          "from": {
+            "source": 2,
+            "lines": [
+              10
+            ]
+          },
+          "rules": [
+            "copy-F6"
+          ],
+          "status": "planned",
+          "anchor": "E00003.R2"
+        },
+        {
+          "id": "E00003.R3",
+          "text": "Home shows the new paragraph on the page and in its Open Graph and X/Twitter descriptions; other design content stays.",
+          "reason": "The preview shown for a shared link repeats the introduction.",
+          "from": {
+            "source": 2,
+            "lines": [
+              8,
+              10
+            ]
+          },
+          "rules": [
+            "site-18",
+            "copy-4",
+            "copy-F5"
+          ],
+          "status": "done",
+          "anchor": "E00003.R3"
         }
       ],
       "rules": [
@@ -1140,8 +1195,8 @@
         },
         {
           "id": "site-14",
-          "status": "implemented",
-          "since": "0.2.0",
+          "status": "removed",
+          "since": "0.1.0",
           "verify": "test",
           "spec": ".amber/behavior/site/spec.md",
           "anchor": "site-14",
@@ -1251,7 +1306,7 @@
         },
         {
           "id": "copy-3",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.2.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -1275,7 +1330,7 @@
         },
         {
           "id": "copy-F4",
-          "status": "implemented",
+          "status": "removed",
           "since": "0.2.0",
           "verify": "review",
           "spec": ".amber/layers/copy/spec.md",
@@ -1332,20 +1387,71 @@
             "E00002.R4"
           ],
           "rationale": "A person who never used these tools must be able to run and maintain the site, with the output folder named as the build now names it."
+        },
+        {
+          "id": "site-18",
+          "status": "implemented",
+          "since": "0.3.0",
+          "verify": "test",
+          "spec": ".amber/behavior/site/spec.md",
+          "anchor": "site-18",
+          "requirements": [
+            "E00003.R3"
+          ],
+          "rationale": "The Home introduction departs from the design only where the user asked for new wording about AI models; no motive was given."
+        },
+        {
+          "id": "copy-4",
+          "status": "implemented",
+          "since": "0.3.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-4",
+          "requirements": [
+            "E00003.R3"
+          ],
+          "rationale": "The user wants the statements about AI models in the Home introduction worded anew and gave no motive; all other settled content stays."
+        },
+        {
+          "id": "copy-F5",
+          "status": "implemented",
+          "since": "0.3.0",
+          "verify": "review",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F5",
+          "requirements": [
+            "E00003.R3"
+          ],
+          "rationale": "The user wants the statements about AI models in the Home introduction worded anew and gave no motive; all other settled content stays."
+        },
+        {
+          "id": "copy-F6",
+          "status": "planned",
+          "since": "—",
+          "verify": "test",
+          "spec": ".amber/layers/copy/spec.md",
+          "anchor": "copy-F6",
+          "requirements": [
+            "E00003.R1",
+            "E00003.R2"
+          ],
+          "rationale": "The user wants the statements about AI models in the Home introduction worded anew and gave no motive; all other settled content stays."
         }
       ],
       "counts": {
         "implemented": 51,
         "shortcut": 0,
-        "planned": 1,
-        "removed": 12,
+        "planned": 2,
+        "removed": 15,
         "reviewOnly": 36
       },
       "decisions": [
         "D00001",
         "D00002",
         "D00005",
-        "D00006"
+        "D00006",
+        "D00009",
+        "D00010"
       ],
       "releasedIn": null
     }

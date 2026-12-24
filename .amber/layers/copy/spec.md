@@ -9,7 +9,8 @@ Tone, wording, form of address, error messages and labels.
 | ID | Rule | Status | Since | Verify | Decision |
 |---|---|---|---|---|---|
 | copy-1 | ~~Wording taken over from the design pages is not edited, corrected or translated.~~ | removed | 0.1.0 | review | D00002, D00005 |
-| copy-3 | Wording taken over from the design pages is not edited, corrected or translated, except that the product name in titles (the header name beside the mark, page titles, social media titles and site name) reads "SDD Amber". | implemented | 0.2.0 | review | D00005 |
+| copy-3 | ~~Wording taken over from the design pages is not edited, corrected or translated, except that the product name in titles (the header name beside the mark, page titles, social media titles and site name) reads "SDD Amber".~~ | removed | 0.2.0 | review | D00005, D00009 |
+| copy-4 | Wording taken over from the design pages is not edited, corrected or translated, except for the product name in titles (the header name beside the mark, page titles, social media titles and site name), which reads "SDD Amber", and for the two statements about AI models in the Home introduction, which read as given in copy-F6 wherever that introduction appears. | implemented | 0.3.0 | review | D00009 |
 | copy-2 | Newly written texts (metadata, alternative texts, documentation, comments, error messages, workflow step names, commit messages) are in English and state nothing about the product that the pages do not say. | implemented | 0.1.0 | review | D00002 |
 
 ## Current tools (replaceable)
@@ -23,7 +24,9 @@ Explicitly demanded by the user. A rebuild must keep these EXACTLY.
 | copy-F1 | Everything added is written in English, including README, metadata, alt texts, code comments, commit messages and workflow step names. | implemented | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
 | copy-F2 | ~~The existing English website content is kept as it is. (superseded by D00005)~~ | removed | 0.1.0 | review | inbox:archive/2026-12-23/request-2026-12-23-1.md |
 | copy-F3 | Titles call the product "SDD Amber", not "sdd-amber". | implemented | 0.2.0 | review | inbox:archive/2026-12-23/request-2026-12-23-2.md |
-| copy-F4 | The existing English website content is kept as it is, apart from the product name in titles (copy-F3). | implemented | 0.2.0 | review | inbox:archive/2026-12-23/request-2026-12-23-2.md |
+| copy-F4 | ~~The existing English website content is kept as it is, apart from the product name in titles (copy-F3). (superseded by D00009)~~ | removed | 0.2.0 | review | inbox:archive/2026-12-23/request-2026-12-23-2.md |
+| copy-F5 | The existing English website content is kept as it is, apart from the product name in titles (copy-F3) and the Home introduction wording (copy-F6). | implemented | 0.3.0 | review | inbox:archive/2026-12-24/request-2026-12-24-1.md |
+| copy-F6 | In the Home introduction, the first statement reads "Build with current AI models." and the second begins "Rebuild with better ones tomorrow". | planned | — | test | inbox:archive/2026-12-24/request-2026-12-24-1.md |
 
 ## Rationale
 Why the rules exist: the business reason behind them. One entry per reason; an entry may cover several rules.
@@ -32,6 +35,7 @@ Why the rules exist: the business reason behind them. One entry per reason; an e
 |---|---|---|---|
 | copy-1, copy-2, copy-F1, copy-F2 | The project addresses an English-speaking audience, its content is already settled, and no claim may be made up. | derived | D00001 |
 | copy-3, copy-F3, copy-F4 | As a title the product should read as a proper name; the settled content otherwise stays. | derived | D00005 |
+| copy-4, copy-F5, copy-F6 | The user wants the statements about AI models in the Home introduction worded anew and gave no motive; all other settled content stays. | not stated | D00009 |
 
 ## Out of scope
 - Other languages.

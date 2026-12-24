@@ -9,3 +9,6 @@
 | D00005 | New logo mark, product name in titles, output folder dist, tighter Home spacing | accepted | 0.2.0 |
 | D00006 | Best-practice assumptions for the branding and layout changes | accepted | 0.2.0 |
 | D00007 | Best-practice assumptions made while building site (2026-12-23) | accepted | 0.2.0 |
+| D00009 | Updated wording of the Home introduction about AI models | accepted | 0.3.0 |
+| D00010 | Best-practice assumptions for the Home introduction wording | accepted | 0.3.0 |
+| D00011 | Best-practice assumptions made while building site (2026-12-24) | accepted | 0.3.0 |

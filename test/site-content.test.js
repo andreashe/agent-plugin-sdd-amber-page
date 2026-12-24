@@ -14,31 +14,51 @@ const commands = (root) => [...root.querySelectorAll('pre')]
   .map((pre) => pre.textContent.replace(/\r/g, '').split('\n').map((l) => l.trimEnd()).join('\n').trim());
 const squeeze = (text) => text.replace(/\s+/g, '');
 
-/** The design page as the website has to show it: only the name beside the header mark differs. */
+/** The Home introduction: the two statements of copy-F6, then the rest of the design sentence. */
+const DESIGN_OPENING = 'Build with any AI model today. Rebuild with a better one tomorrow';
+const NEW_OPENING = 'Build with current AI models. Rebuild with better ones tomorrow';
+
+/** The first paragraph that follows the headline in document order. */
+const introOf = (root) => {
+  const headline = root.querySelector('h1');
+  return [...root.querySelectorAll('p')].find((p) => headline.compareDocumentPosition(p) & 4);
+};
+
+/** The design page as the website has to show it: the name beside the header mark and the Home introduction differ. */
 function expectedDesign(page) {
   const design = designRoot(page);
   const name = design.querySelector('header a[href="Main.dc.html"] span');
   assert.equal(textOf(name), 'sdd-amber', `${page.design}: name beside the mark in the design`);
   name.textContent = 'SDD Amber';
+  if (page.address === '/') {
+    const intro = introOf(design);
+    assert.ok(textOf(intro).startsWith(DESIGN_OPENING), 'introduction in the design');
+    intro.textContent = textOf(intro).replace(DESIGN_OPENING, NEW_OPENING);
+  }
   return design;
 }
 
-for (const page of PAGES) {
-  test(`[site-14] ${page.address} is one of exactly six pages and shows design page ${page.design}, named "SDD Amber" beside the mark, without JavaScript`, () => {
-    const html = build().files.filter((f) => f.endsWith('.html')).sort();
-    assert.deepEqual(html, PAGES.map((p) => p.file).sort(), 'exactly the six pages');
+test('[site-18] exactly six pages, each showing its design page without JavaScript, apart from "SDD Amber" beside the mark and the new Home introduction', () => {
+  const html = build().files.filter((f) => f.endsWith('.html')).sort();
+  assert.deepEqual(html, PAGES.map((p) => p.file).sort(), 'exactly the six pages');
 
+  // Home comes last, so that a difference on another page is reported before one on Home.
+  for (const page of [...PAGES].sort((a, b) => (a.address === '/') - (b.address === '/'))) {
     // The raw HTML is parsed without running any script.
     const body = documentOf(page.file).body;
     const design = expectedDesign(page);
-    assert.equal(textOf(body.querySelector('header a')), 'SDD Amber', 'name beside the header mark');
-    assert.deepEqual(headings(body), headings(design), 'headings');
-    assert.deepEqual(tables(body), tables(design), 'tables');
-    assert.deepEqual(blocks(body), blocks(design), 'paragraphs and cells');
-    assert.deepEqual(commands(body), commands(design), 'command blocks');
-    assert.equal(squeeze(textOf(body)), squeeze(textOf(design)), 'visible text in order');
-  });
-}
+    const where = (what) => `${page.address} (design ${page.design}): ${what}`;
+    assert.equal(textOf(body.querySelector('header a')), 'SDD Amber', where('name beside the header mark'));
+    if (page.address === '/') {
+      assert.equal(textOf(introOf(body)), textOf(introOf(design)), where('paragraph below the headline'));
+    }
+    assert.deepEqual(headings(body), headings(design), where('headings'));
+    assert.deepEqual(tables(body), tables(design), where('tables'));
+    assert.deepEqual(blocks(body), blocks(design), where('paragraphs and cells'));
+    assert.deepEqual(commands(body), commands(design), where('command blocks'));
+    assert.equal(squeeze(textOf(body)), squeeze(textOf(design)), where('visible text in order'));
+  }
+});
 
 const MENU = [...PAGES.map((p) => p.menu), 'GitHub'];
 
