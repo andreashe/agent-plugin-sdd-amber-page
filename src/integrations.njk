@@ -32,7 +32,16 @@ socialDescription: "Let the sdd-amber skills work on their own. Your ticket syst
 </div>
 </div></div>
 <div class="side">{{ wire("status?", "out") }}{{ external("M3 4h18v13H3zM8 21h8M12 17v4M7 13v-3M12 13V8M17 13v-5", "Dashboard", "checks where things stand") }}{{ wire("done?", "out") }}{{ external("M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5", "CI pipeline", "checks if all is done") }}</div>
-</div><p class="scene-note">Schematic view. One example of where it can run.</p></section><section class="wrap block"><h2>What you see from outside</h2><div class="g3"><div class="card outside"><div aria-hidden="true" class="visual bars">
+</div><div class="outbound"><div class="drop" aria-hidden="true"></div><p class="droplabel">can also send status · progress · audit to</p><ul class="targets">
+{%- for target in [
+  { path: "M3 7h5v10H3zM9.5 7h5v10h-5zM16 7h5v10h-5z", name: "Amazon SQS", kind: "queue" },
+  { path: "M3 7c3-3 6 3 9 0s6 3 9 0M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0", name: "Amazon Kinesis", kind: "data stream" },
+  { path: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9V3M9.5 13.5 4 18M14.5 13.5 20 18", name: "Amazon MQ", kind: "message broker" },
+  { path: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", name: "REST endpoint", kind: "HTTP / HTTPS" }
+] -%}
+<li class="tgt">{{ icon(target.path) }}<strong>{{ target.name }}</strong><span>{{ target.kind }}</span></li>
+{%- endfor -%}
+</ul></div><p class="scene-note">Schematic view. One example of where it can run.</p></section><section class="wrap block"><h2>What you see from outside</h2><div class="g3"><div class="card outside"><div aria-hidden="true" class="visual bars">
 {%- for share in ["100%", "55%", "15%"] -%}
 <div class="bar"><div style="width: {{ share }}"></div></div>
 {%- endfor -%}
