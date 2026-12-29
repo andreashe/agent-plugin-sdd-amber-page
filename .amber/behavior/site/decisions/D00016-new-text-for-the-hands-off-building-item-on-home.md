@@ -1,6 +1,6 @@
 # D00016 – New text for the Hands-off building item on Home
 
-- Status: accepted
+- Status: superseded by D00018
 - Date: 2026-12-24
 - Version: 0.5.0
 - Origin: user

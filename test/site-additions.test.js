@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const {
   PAGES, build, documentOf, designRoot, textOf, resolveRef,
 } = require('../tests/helpers/site.js');
+const { openPage } = require('../tests/helpers/browser.js');
 
 const page = (address) => PAGES.find((p) => p.address === address);
 const squeeze = (text) => text.replace(/\s+/g, '');
@@ -21,13 +22,15 @@ function homeItems(root) {
 const itemTitle = (item) => textOf(item.querySelector('h3'));
 const itemText = (item) => textOf(item.querySelector('p'));
 
-const SIX = [
-  'New model. New stack. Same business.',
-  'Your intent outlives your code',
-  'Works on the project you already have',
-  'Proven by tests',
-  'Hands-off building',
-  'No documentation chore',
+const ITEMS = [
+  ['Hands-off building', 'Request your features. Get them built autonomously, with full audit trails and changelogs.'],
+  ['New model. New stack. Same business.', 'Switch models, languages or frameworks; your rules and their reasons carry over.'],
+  ['Your intent outlives your code', 'What you want, and why, stays in the spec.'],
+  ['Tests first. Code second.', 'True test-driven development: the tests are written first, then the code that covers your requirements.'],
+  ['Documentation that writes itself', 'Updated automatically, so users and developers always find the information they need.'],
+  ['Big decisions, compared', 'Before a change that is hard to undo, variants are scored by a separate judge. Architect →'],
+  ['A fresh pair of eyes', 'A new reviewer checks the code after the build. High and medium findings go back for a fix. Review →'],
+  ['Works on the project you already have', 'Tries its best to recover rules and their background from code, comments and history.'],
 ];
 const ADDED = [
   { title: 'Big decisions, compared', link: 'Architect →', target: 'architect/index.html' },
@@ -40,20 +43,65 @@ function look(node) {
   return `${own}(${[...node.children].filter((c) => c.tagName !== 'A').map(look).join(',')})`;
 }
 
-test('[site-23] Home lists eight items, the two new ones last, looking like the others and linking to their pages', () => {
+test('[site-29] Home lists exactly these eight items in this order, each with its text, all looking alike', () => {
   const items = homeItems(documentOf('index.html'));
-  assert.deepEqual(items.map(itemTitle), [...SIX, ...ADDED.map((a) => a.title)]);
-  const design = homeItems(designRoot(page('/')));
-  ADDED.forEach((added, i) => {
-    const item = items[SIX.length + i];
-    assert.equal(itemText(item), itemText(design[SIX.length + i]), `${added.title}: design wording`);
-    assert.ok(itemText(item).endsWith(added.link), `${added.title}: the text ends in "${added.link}"`);
+  assert.deepEqual(items.map((item) => [itemTitle(item), itemText(item)]), ITEMS);
+  for (const item of items) {
+    assert.equal(item.querySelectorAll('p').length, 1, `${itemTitle(item)}: one text`);
+    assert.equal(look(item), look(items[0]), `${itemTitle(item)}: looks like the other items`);
+    // Only the two comparison and review items carry a link.
+    const added = ADDED.find((a) => a.title === itemTitle(item));
     const links = [...item.querySelectorAll('a')];
-    assert.deepEqual(links.map(textOf), [added.link]);
+    assert.deepEqual(links.map(textOf), added ? [added.link] : [], itemTitle(item));
+    if (!added) continue;
     assert.equal(resolveRef('index.html', links[0].getAttribute('href')).target, added.target);
     assert.ok(build().files.includes(added.target), `${added.target} exists`);
-    assert.equal(look(item), look(items[0]), `${added.title}: looks like the other items`);
-  });
+  }
+});
+
+test('[site-29] neither "Proven by tests" nor "No documentation chore" remains on Home', () => {
+  assert.doesNotMatch(textOf(documentOf('index.html').body), /Proven by tests|No documentation chore/i);
+});
+
+const sectionOf = (root, tag, start) => {
+  const found = [...root.querySelectorAll(tag)].find((el) => textOf(el).startsWith(start));
+  assert.ok(found, `"${start}" on Home`);
+  return found.closest('section');
+};
+
+const HIGHLIGHT = 'Autonomous Spec-driven development that runs until your goals are met.';
+
+test('[site-33] [copy-F10] below the plain-language paragraph Home shows a second paragraph with exactly the goal sentence', () => {
+  const section = sectionOf(documentOf('index.html'), 'p', 'Keep the what and the why');
+  const paragraphs = [...section.querySelectorAll('p')];
+  const plain = paragraphs.findIndex((p) => textOf(p).includes('plain-language spec'));
+  assert.ok(plain >= 0, 'the paragraph about the plain-language spec');
+  assert.equal(textOf(paragraphs[plain + 1] || section.ownerDocument.createElement('p')), HIGHLIGHT);
+});
+
+test('[site-33] the goal paragraph is centred and highlighted', async () => {
+  const home = await openPage(page('/'), { scripts: false });
+  const paragraphs = [...home.document.querySelectorAll('p')];
+  const second = paragraphs.find((p) => textOf(p) === HIGHLIGHT);
+  assert.ok(second, 'the paragraph');
+  const plain = paragraphs.find((p) => textOf(p).includes('stores your intent in a plain-language spec'));
+  const inherited = (el, name) => {
+    for (let node = el; node; node = node.parentElement) {
+      const value = home.styleOf(node, name);
+      if (value && value !== 'inherit') return value;
+    }
+    return undefined;
+  };
+  assert.equal(inherited(second, 'text-align'), 'center', 'centred');
+  const emphasis = (el) => [inherited(el, 'color'), home.styleOf(el, 'background'), home.styleOf(el, 'background-color')];
+  assert.notDeepEqual(emphasis(second), emphasis(plain), 'own colour or background, unlike the paragraph above');
+});
+
+test('[site-31] the Integrations teaser on Home names JSON files, SQS, Kinesis, MQ and REST', () => {
+  const section = sectionOf(documentOf('index.html'), 'h2', 'Ready to run on its own.');
+  assert.deepEqual([...section.querySelectorAll('p')].map(textOf), [
+    'Automate the skills, for example on Amazon Bedrock AgentCore, and follow the progress through JSON files, SQS, Kinesis, MQ and REST.',
+  ]);
 });
 
 test('[site-F5] the Home block gains "Big decisions, compared" and "A fresh pair of eyes" from the design', () => {

@@ -14,5 +14,10 @@
 | D00011 | Best-practice assumptions made while building site (2026-12-24) | accepted | 0.3.0 |
 | D00013 | Architect and Review pages, new blocks, plain Install button and collapsible menu | accepted | 0.4.0 |
 | D00014 | Best-practice assumptions for the new pages, blocks and menu button | accepted | 0.4.0 |
-| D00016 | New text for the Hands-off building item on Home | accepted | 0.5.0 |
-| D00017 | Best-practice assumptions for the Hands-off building text | accepted | 0.5.0 |
+| D00016 | New text for the Hands-off building item on Home | superseded by D00018 | 0.5.0 |
+| D00017 | Best-practice assumptions for the Hands-off building text | superseded by D00018 | 0.5.0 |
+| D00018 | Home page follows the updated design again | accepted | 0.6.0 |
+| D00019 | Best-practice assumptions for the updated Home content | accepted | 0.6.0 |
+| D00020 | Best-practice assumptions made while building site (2026-12-29) | accepted | 0.6.0 |
+| D00021 | New wording for the highlighted goal sentence on Home | accepted | unreleased |
+| D00022 | Best-practice assumptions for the new goal sentence | accepted | unreleased |

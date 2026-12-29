@@ -1,6 +1,6 @@
 # D00017 – Best-practice assumptions for the Hands-off building text
 
-- Status: accepted
+- Status: superseded by D00018
 - Date: 2026-12-24
 - Version: 0.5.0
 - Origin: ai

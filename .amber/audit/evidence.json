@@ -1,0 +1,197 @@
+{
+  "schema": "sdd-amber/evidence",
+  "schemaVersion": 1,
+  "rules": {
+    "copy-6": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        }
+      ]
+    },
+    "copy-7": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        },
+        {
+          "file": "src/index.njk",
+          "line": 25,
+          "endLine": 25,
+          "hash": "2bd4009f429f2efa"
+        }
+      ]
+    },
+    "copy-F11": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        },
+        {
+          "file": "src/index.njk",
+          "line": 25,
+          "endLine": 25,
+          "hash": "2bd4009f429f2efa"
+        }
+      ]
+    },
+    "copy-F9": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        }
+      ]
+    },
+    "site-28": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        }
+      ]
+    },
+    "site-29": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 30,
+          "endLine": 30,
+          "hash": "b28be0a907a92f9e"
+        }
+      ]
+    },
+    "site-30": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 25,
+          "endLine": 25,
+          "hash": "90fd398491df748d"
+        },
+        {
+          "file": "src/assets/css/home.css",
+          "line": 14,
+          "endLine": 14,
+          "hash": "36d475faaec15d88"
+        }
+      ]
+    },
+    "site-31": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 66,
+          "endLine": 66,
+          "hash": "d0e3d29cd5f450bd"
+        }
+      ]
+    },
+    "site-32": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 17,
+          "endLine": 17,
+          "hash": "42a68805287ef599"
+        },
+        {
+          "file": "src/index.njk",
+          "line": 25,
+          "endLine": 25,
+          "hash": "2bd4009f429f2efa"
+        },
+        {
+          "file": "src/index.njk",
+          "line": 8,
+          "endLine": 8,
+          "hash": "d679ba6180dee41e"
+        }
+      ]
+    },
+    "site-33": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 25,
+          "endLine": 25,
+          "hash": "2bd4009f429f2efa"
+        },
+        {
+          "file": "src/assets/css/home.css",
+          "line": 14,
+          "endLine": 14,
+          "hash": "36d475faaec15d88"
+        }
+      ]
+    },
+    "site-F10": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 11,
+          "endLine": 67,
+          "hash": "21cddd9bf9ea90a4"
+        }
+      ]
+    },
+    "site-F9": {
+      "verdict": "met",
+      "places": [
+        {
+          "file": "src/index.njk",
+          "line": 11,
+          "endLine": 11,
+          "hash": "cfbb21d99e13dfdf"
+        }
+      ]
+    }
+  },
+  "wishes": {
+    ".amber/inbox/archive/2026-12-29/request-2026-12-29-1.md": {
+      "requirements": [
+        "E00007.R1",
+        "E00007.R2",
+        "E00007.R3",
+        "E00007.R4",
+        "E00007.R5",
+        "E00007.R6"
+      ],
+      "lines": 1,
+      "acceptedLines": []
+    },
+    ".amber/inbox/archive/2026-12-29/request-2026-12-29-2.md": {
+      "requirements": [
+        "E00008.R1",
+        "E00008.R2"
+      ],
+      "lines": 4,
+      "acceptedLines": []
+    }
+  },
+  "accepted": {}
+}

@@ -18,22 +18,16 @@ const squeeze = (text) => text.replace(/\s+/g, '');
 const DESIGN_OPENING = 'Build with any AI model today. Rebuild with a better one tomorrow';
 const NEW_OPENING = 'Build with current AI models. Rebuild with better ones tomorrow';
 
-/** The Home item "Hands-off building": the design text and the text of copy-F8 that replaces it. */
-const ITEM_HEADING = 'Hands-off building';
-const DESIGN_ITEM_TEXT = 'Questions are settled up front. Then features build from start to finish.';
-const NEW_ITEM_TEXT = 'Clarify requests up front. Features then build autonomously, with full audit trails and changelogs.';
+/** The highlighted paragraph on Home reads as given in copy-F10, not as in the design. */
+const HIGHLIGHT = 'Autonomous Spec-driven development that runs until your goals are met.';
 
-/** The paragraph under the item heading "Hands-off building" in the block "Code changes. Intent stays.". */
-function handsOffText(root) {
-  const block = [...root.querySelectorAll('h2')].find((h) => textOf(h) === 'Code changes. Intent stays.');
-  assert.ok(block, 'the block "Code changes. Intent stays."');
-  const items = [...block.closest('section').querySelectorAll('li')]
-    .filter((li) => textOf(li.querySelector('h3')) === ITEM_HEADING);
-  assert.equal(items.length, 1, `one item "${ITEM_HEADING}"`);
-  const paragraphs = items[0].querySelectorAll('p');
-  assert.equal(paragraphs.length, 1, `one text under "${ITEM_HEADING}"`);
-  return paragraphs[0];
-}
+/** The paragraph directly below the one about the plain-language spec. */
+const highlightOf = (root) => {
+  const plain = [...root.querySelectorAll('p')].find((p) => textOf(p).includes('plain-language spec'));
+  assert.ok(plain, 'the paragraph about the plain-language spec');
+  assert.equal(plain.nextElementSibling?.tagName, 'P', 'a paragraph below it');
+  return plain.nextElementSibling;
+};
 
 /** The first paragraph that follows the headline in document order. */
 const introOf = (root) => {
@@ -42,8 +36,8 @@ const introOf = (root) => {
 };
 
 /**
- * The design page as the website has to show it: the name beside the header mark, the Home introduction
- * and the text of the Home item "Hands-off building" differ.
+ * The design page as the website has to show it: only the name beside the header mark, the Home
+ * introduction and the highlighted paragraph on Home differ.
  */
 function expectedDesign(page) {
   const design = designRoot(page);
@@ -54,9 +48,7 @@ function expectedDesign(page) {
     const intro = introOf(design);
     assert.ok(textOf(intro).startsWith(DESIGN_OPENING), 'introduction in the design');
     intro.textContent = textOf(intro).replace(DESIGN_OPENING, NEW_OPENING);
-    const item = handsOffText(design);
-    assert.equal(textOf(item), DESIGN_ITEM_TEXT, 'item text in the design');
-    item.textContent = NEW_ITEM_TEXT;
+    highlightOf(design).textContent = HIGHLIGHT;
   }
   return design;
 }
@@ -122,7 +114,7 @@ function assertShowsDesign(page) {
   assert.deepEqual(graphics(body), graphics(design), where('graphics'));
 }
 
-test('[site-27] exactly the eight pages exist, each showing the text, headings, tables, graphics and order of its design page without JavaScript', () => {
+test('[site-32] exactly the eight pages exist, each showing the text, headings, tables, graphics and order of its design page without JavaScript', () => {
   const html = build().files.filter((f) => f.endsWith('.html')).sort();
   assert.equal(PAGES.length, 8);
   assert.deepEqual(html, PAGES.map((p) => p.file).sort());
@@ -138,8 +130,13 @@ test('[site-27] exactly the eight pages exist, each showing the text, headings, 
   assert.ok(failures.length === 0, `${failures.length} page(s) differ from the design:\n${failures.join('\n')}`);
 });
 
-test('[site-27] the text under the Home item "Hands-off building" reads as given in copy-F8', () => {
-  assert.equal(textOf(handsOffText(documentOf('index.html').body)), NEW_ITEM_TEXT);
+test('[site-F10] Home presents the content of the home page design, except the later user wordings', () => {
+  const home = PAGES.find((p) => p.address === '/');
+  const shown = documentOf(home.file).querySelector('main');
+  const design = expectedDesign(home).querySelector('main');
+  assert.deepEqual(headings(shown), headings(design), 'headings');
+  assert.deepEqual(blocks(shown), blocks(design), 'paragraphs');
+  assert.equal(squeeze(textOf(shown)), squeeze(textOf(design)), 'visible text in order');
 });
 
 const MENU = [...PAGES.map((p) => p.menu), 'GitHub'];

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+#### Architect and Review pages, new blocks, Install label and burger menu
+
+- A highlighted line on the Home page under "Keep the what and the why": "Autonomous, goal-driven, spec-driven development, until every requirement is met." (site-30).
+
+### Changed
+
+- The Home block "Code changes. Intent stays." has eight items in a new order with revised headings and texts; "Proven by tests" and "No documentation chore" are gone (site-29).
+- The Integrations teaser on the Home page is longer and names Amazon Bedrock AgentCore and the ways to follow progress (site-31).
+- The Home page follows the current home page design again; the header name "SDD Amber" and the introduction below the headline stay as they were (site-28, site-F9, copy-6, copy-F9).
+
 ## [0.5.0] - 2026-12-24
 
 ### Changed

@@ -22,18 +22,19 @@ socialDescription: "Build with current AI models. Rebuild with better ones tomor
 <section class="wrap sec statement">
 <p class="big">Keep the <em>what</em> and the <em>why</em>.<br>Let AI write the <em>how</em>.<br><span class="hl">Every new model knows what you meant.</span></p>
 <p class="statement-note"><strong>sdd-amber</strong> stores your intent in a plain-language spec, right next to your code. Like amber, it keeps what is inside intact.</p>
+<p class="statement-goal">Autonomous Spec-driven development that runs until your goals are met.</p>
 </section>
 
 <section class="wrap sec"><h2 style="margin-bottom: 24px">Code changes. Intent stays.</h2><ul class="checks">
 {%- for item in [
+  { title: "Hands-off building", text: "Request your features. Get them built autonomously, with full audit trails and changelogs." },
   { title: "New model. New stack. Same business.", text: "Switch models, languages or frameworks; your rules and their reasons carry over." },
-  { title: "Your intent outlives your code", text: "What you want, and why, stays in plain language." },
-  { title: "Works on the project you already have", text: "Recovers rules and their background from code, comments and history." },
-  { title: "Proven by tests", text: "Every rule has a behavior test. Done means the tests pass." },
-  { title: "Hands-off building", text: "Clarify requests up front. Features then build autonomously, with full audit trails and changelogs." },
-  { title: "No documentation chore", text: "The spec stays current while you work." },
+  { title: "Your intent outlives your code", text: "What you want, and why, stays in the spec." },
+  { title: "Tests first. Code second.", text: "True test-driven development: the tests are written first, then the code that covers your requirements." },
+  { title: "Documentation that writes itself", text: "Updated automatically, so users and developers always find the information they need." },
   { title: "Big decisions, compared", text: "Before a change that is hard to undo, variants are scored by a separate judge.", link: { url: "/architect/", label: "Architect" } },
-  { title: "A fresh pair of eyes", text: "A new reviewer checks the code after the build. High and medium findings go back for a fix.", link: { url: "/review/", label: "Review" } }
+  { title: "A fresh pair of eyes", text: "A new reviewer checks the code after the build. High and medium findings go back for a fix.", link: { url: "/review/", label: "Review" } },
+  { title: "Works on the project you already have", text: "Tries its best to recover rules and their background from code, comments and history." }
 ] -%}
 <li><span class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><h3>{{ item.title }}</h3><p>{{ item.text }}{% if item.link %} <a href="{{ item.link.url | relativeUrl(page.url) }}">{{ item.link.label }} →</a>{% endif %}</p></div></li>
 {%- endfor -%}
@@ -62,5 +63,5 @@ claude plugin install sdd-amber@sdd-amber-marketplace</pre></div>
 </div></section>
 
 <section class="wrap sec"><div class="card teaser">
-<div class="teaser-copy"><div class="kicker">Integrations</div><h2>Ready to run on its own.</h2><p>Automate the skills, for example on Amazon Bedrock AgentCore, and follow the progress through JSON files.</p></div>
+<div class="teaser-copy"><div class="kicker">Integrations</div><h2>Ready to run on its own.</h2><p>Automate the skills, for example on Amazon Bedrock AgentCore, and follow the progress through JSON files, SQS, Kinesis, MQ and REST.</p></div>
 <a class="btn" href="{{ '/integrations/' | relativeUrl(page.url) }}">Explore integrations →</a></div></section>
